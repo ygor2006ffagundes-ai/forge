@@ -433,6 +433,10 @@ select.inp{-webkit-appearance:none;appearance:none}
 .ovl.show>*{animation:fi .26s ease}
 @media (prefers-reduced-motion:reduce){.nav-ind.ready{transition:none}.demo-b{animation:none;opacity:0}.sk-b{animation:none}}
 
+
+/* hide scrollbars everywhere; scrolling still works (touch, wheel, trackpad, keyboard) */
+html,body,*{scrollbar-width:none;-ms-overflow-style:none}
+::-webkit-scrollbar{width:0;height:0;display:none}
 @media (min-width:600px){
   html{background:#E4E6EB;min-height:100vh}
   html[data-theme=dark]{background:#050608}
