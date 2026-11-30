@@ -463,7 +463,8 @@ input[type=time].inp::-webkit-date-and-time-value,input[type=date].inp::-webkit-
 .refph summary{font-weight:650;font-size:14px;cursor:pointer;min-height:30px;display:flex;align-items:center}
 .refgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .refgrid img{width:100%;aspect-ratio:3/2;object-fit:contain;background:#fff center/contain no-repeat;border-radius:10px}
-.scard>.art{height:150px}
+.scard{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left}
+.scard>.art{height:150px;flex-shrink:0}
 .pcard>.art{width:108px;min-height:120px}
 html[data-theme=dark] .art.photo,html[data-theme=dark] .demo,html[data-theme=dark] .refgrid img{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 @media (prefers-reduced-motion:reduce){.art.photo>img,.demo img{transition:none}}

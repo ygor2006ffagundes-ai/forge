@@ -1,5 +1,5 @@
 /* Forge offline cache. Bump VERSION when publishing a new build. */
-const VERSION='forge-v4-2026-11-30';
+const VERSION='forge-v4-2026-11-30b';
 const PRECACHE=[
 "./",
 "index.html",
