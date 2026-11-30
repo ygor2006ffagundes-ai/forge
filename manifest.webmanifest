@@ -1,7 +1,7 @@
 {
- "name": "Forge",
- "short_name": "Forge",
- "description": "Plan, log and track your training. Works offline; data stays on your device.",
+ "name": "Ginou",
+ "short_name": "Ginou",
+ "description": "Become who you train to be. Plan, log and track your training; works offline and your data stays on your device.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

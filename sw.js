@@ -1,5 +1,5 @@
-/* Forge offline cache. Bump VERSION when publishing a new build. */
-const VERSION='forge-v7-2026-11-30';
+/* Ginou offline cache. Bump VERSION when publishing a new build. */
+const VERSION='ginou-v1-2026-11-30';
 const PRECACHE=[
 "./",
 "index.html",
@@ -180,6 +180,8 @@ const PRECACHE=[
 "assets/thumbs/covers/stir-the-pot.webp",
 "assets/thumbs/covers/thoracic-rotation.webp",
 "assets/thumbs/covers/walking-lunge.webp",
+"assets/brand/mono.png",
+"assets/brand/wordmark.png",
 "assets/exercise-covers/burpee.webp",
 "assets/exercise-covers/calf-raises.webp",
 "assets/exercise-covers/cardio.webp",
@@ -199,10 +201,11 @@ const PRECACHE=[
 "icons/apple-touch-icon.png",
 "icons/icon-192.png",
 "icons/icon-512.png",
+"icons/icon-64.png",
 "icons/icon-maskable-512.png"
 ];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(PRECACHE)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION&&k.indexOf('forge-')===0).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION&&(k.indexOf('forge-')===0||k.indexOf('ginou-')===0)).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin)return;
   /* the app page: newest from the network, cached copy when offline */
   if(r.mode==='navigate'||u.pathname.endsWith('/index.html')){e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(VERSION).then(c=>c.put('index.html',cp))}return res}).catch(()=>caches.match('index.html')));return}
