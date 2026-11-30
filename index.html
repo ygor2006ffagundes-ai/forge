@@ -590,6 +590,84 @@ body.has-strip .screen{padding-bottom:172px}
 .sw:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
 @media (prefers-reduced-transparency:reduce){.nav,.as-b,.btn-glass{background:var(--nav-solid,var(--card));-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media (prefers-reduced-motion:reduce){#astrip,#undo-t,.sw,.sw::after,.qopt{transition:none}}
+
+/* ---- Motion pass (only when the phone allows motion) ---- */
+.setup-b,.gbody,.wel{overflow-x:clip}
+@media (prefers-reduced-motion:no-preference){
+  .screen.active{animation:none}
+  .screen.enter{animation:scrFade .3s ease both}
+  .screen.from-r{--dx:26px}.screen.from-l{--dx:-26px}
+  @keyframes scrFade{from{opacity:0}to{opacity:1}}
+  .screen.stag>*{animation:slideIn .5s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(var(--i,0) * 45ms)}
+  @keyframes slideIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+  @keyframes riseIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+  .ovl.show{animation:ovIn .38s cubic-bezier(.2,.9,.25,1) both}
+  @keyframes ovIn{from{opacity:0;transform:translateX(34px) scale(.985)}to{opacity:1;transform:none}}
+  .ovl-wel.show,#o-setup.show{animation:ovUp .45s cubic-bezier(.2,.9,.25,1) both}
+  @keyframes ovUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  .sheet.show .sheet-p{animation:shUp .4s cubic-bezier(.2,.95,.3,1.08) both}
+  @keyframes shUp{from{transform:translateY(105%)}to{transform:none}}
+  .nav-b.active .nav-i{animation:navPop .45s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes navPop{0%{transform:scale(.7) translateY(2px)}60%{transform:scale(1.15) translateY(-2px)}100%{transform:none}}
+  .art.photo>img.ld{animation:imgIn .6s cubic-bezier(.2,.8,.2,1)}
+  @keyframes imgIn{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+  .pcard,.scard,.mcard,.qopt,.lrow,.pick,.findme,.hab-c,.sx-c{transition:transform .18s cubic-bezier(.3,1.4,.5,1),background .2s,border-color .2s,box-shadow .2s}
+  .pcard:active,.scard:active,.mcard-img:active,.findme:active{transform:scale(.97)}
+  .qopt:active{transform:scale(.98)}
+  .qopt.on .qopt-c{animation:navPop .4s cubic-bezier(.3,1.6,.5,1)}
+  .chip{transition:transform .16s cubic-bezier(.3,1.5,.5,1),background .2s,color .2s,border-color .2s}
+  .chip:active{transform:scale(.93)}
+  .wk7 button{transition:transform .16s cubic-bezier(.3,1.5,.5,1),background .2s,color .2s}
+  .wk7 button:active{transform:scale(.9)}
+  .wk7 button.on{animation:navPop .35s cubic-bezier(.3,1.6,.5,1)}
+  .q-fwd>*{animation:qIn .38s cubic-bezier(.2,.85,.25,1) both;--qx:28px}
+  .q-back>*{animation:qIn .38s cubic-bezier(.2,.85,.25,1) both;--qx:-28px}
+  .q-fwd>*:nth-child(2),.q-back>*:nth-child(2){animation-delay:.04s}.q-fwd>*:nth-child(3),.q-back>*:nth-child(3){animation-delay:.08s}.q-fwd>*:nth-child(4),.q-back>*:nth-child(4){animation-delay:.12s}
+  @keyframes qIn{from{opacity:0;transform:translateX(var(--qx))}to{opacity:1;transform:none}}
+  .qlist>.qopt{animation:riseIn .42s cubic-bezier(.2,.85,.25,1) both}
+  .qlist>.qopt:nth-child(2){animation-delay:.04s}.qlist>.qopt:nth-child(3){animation-delay:.08s}.qlist>.qopt:nth-child(4){animation-delay:.12s}.qlist>.qopt:nth-child(5){animation-delay:.16s}.qlist>.qopt:nth-child(6){animation-delay:.2s}.qlist>.qopt:nth-child(7){animation-delay:.24s}
+  .setup-b:not(.q-fwd):not(.q-back) .qlist>.qopt{animation:none}
+  .stepbar i{transition:background .35s ease}
+  .stepbar i.on{animation:barFill .4s cubic-bezier(.2,.85,.25,1)}
+  @keyframes barFill{from{transform:scaleX(.2);transform-origin:left}to{transform:none}}
+  .mcard{animation:riseIn .5s cubic-bezier(.2,.85,.25,1) both}
+  .mcard:nth-of-type(2){animation-delay:.08s}.mcard:nth-of-type(3){animation-delay:.16s}
+  .mprog li{animation:riseIn .4s cubic-bezier(.2,.85,.25,1) both}
+  .mprog li:nth-child(2){animation-delay:.1s}.mprog li:nth-child(3){animation-delay:.2s}
+  .mbadge{animation:navPop .5s cubic-bezier(.3,1.6,.5,1) .25s both}
+  .sx-row.just .sx-c{animation:tick .5s cubic-bezier(.3,1.6,.5,1);position:relative}
+  .sx-row.just .sx-c::after{content:"";position:absolute;inset:-3px;border-radius:13px;border:2px solid var(--coral);animation:ring .6s ease-out forwards}
+  .sx-row.just .sx-i{animation:flash .7s ease}
+  @keyframes tick{0%{transform:scale(.7)}55%{transform:scale(1.18)}100%{transform:none}}
+  @keyframes ring{from{opacity:.9;transform:scale(.9)}to{opacity:0;transform:scale(1.35)}}
+  @keyframes flash{0%{background:var(--coral)}100%{background:var(--coral-soft)}}
+  .hab-c.on{animation:tick .45s cubic-bezier(.3,1.6,.5,1)}
+  .g-done:active{transform:scale(.97)}
+  .q-fwd .g-media,.q-fwd .g-name,.q-fwd .g-set,.q-fwd .g-fields{animation:qIn .36s cubic-bezier(.2,.85,.25,1) both;--qx:30px}
+  .q-back .g-media,.q-back .g-name,.q-back .g-set,.q-back .g-fields{animation:qIn .36s cubic-bezier(.2,.85,.25,1) both;--qx:-30px}
+  .gbody>*{animation:none}
+  .wel-img{animation:kenBurns 14s ease-out both}
+  @keyframes kenBurns{from{transform:scale(1.1)}to{transform:scale(1)}}
+  .wel-c>*{animation:riseIn .7s cubic-bezier(.2,.85,.25,1) both}
+  .wel-c>*:nth-child(1){animation-delay:.15s}.wel-c>*:nth-child(2){animation-delay:.25s}.wel-c>*:nth-child(3){animation-delay:.35s}.wel-c>*:nth-child(4){animation-delay:.5s}.wel-c>*:nth-child(5){animation-delay:.58s}
+  #astrip.show .as-dot{animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 3px var(--coral-soft)}50%{box-shadow:0 0 0 7px transparent}}
+  .toast.show,#undo-t.show{transition:opacity .2s,transform .35s cubic-bezier(.3,1.5,.5,1)}
+  .mbody .mreg{animation:fadeR .5s ease both}
+  @keyframes fadeR{from{opacity:0}to{opacity:1}}
+  .mlist li{animation:riseIn .4s cubic-bezier(.2,.85,.25,1) both}
+  .mlist li:nth-child(2){animation-delay:.04s}.mlist li:nth-child(3){animation-delay:.08s}.mlist li:nth-child(4){animation-delay:.12s}.mlist li:nth-child(5){animation-delay:.16s}.mlist li:nth-child(n+6){animation-delay:.2s}
+  .ms.got .ms-i{animation:navPop .5s cubic-bezier(.3,1.6,.5,1) both}
+  .finish.show .fstats>*{animation:riseIn .45s cubic-bezier(.2,.85,.25,1) both}
+  .finish.show .fstats>*:nth-child(4){animation-delay:.18s}
+  .finish.show .pw-mini,.finish.show .tip,.finish.show .feel{animation:riseIn .5s cubic-bezier(.2,.85,.25,1) .3s both}
+  .fbadge .burst{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;animation:burst .95s cubic-bezier(.15,.7,.3,1) both;pointer-events:none}
+  @keyframes burst{0%{transform:translate(0,0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.9) rotate(140deg);opacity:0}}
+  .seg button{transition:background .22s,color .22s,box-shadow .22s,transform .16s cubic-bezier(.3,1.5,.5,1)}
+  .seg button:active{transform:scale(.95)}
+  .btn-p{transition:transform .16s cubic-bezier(.3,1.5,.5,1),filter .2s,box-shadow .25s}
+  .btn-p:active{transform:scale(.96);box-shadow:0 0 0 6px var(--coral-soft)}
+}
 @media (min-width:600px){
   .screen,.obody,.otop{max-width:760px;margin-left:auto;margin-right:auto}
   .otop{border-bottom:none}
@@ -955,7 +1033,7 @@ const legendHTML=()=>`<div class="legend"><span><i class="dot st-done"></i>Compl
 /* ================= NAVIGATION ================= */
 let TAB='home';
 const TABS=[['home','home','Home'],['programs','grid','Programs'],['schedule','cal','Schedule'],['progress','chart','Progress'],['profile','user','Profile']];
-function go(t){TAB=t;document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('active',e.id==='t-'+t));renderNav();render(t);const sc=$('t-'+t);if(sc)sc.scrollTop=0;try{window.scrollTo(0,0)}catch(e){}}
+function go(t){const pvTab=TAB;TAB=t;document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('active',e.id==='t-'+t));renderNav();render(t);motionEnter(t,pvTab);const sc=$('t-'+t);if(sc)sc.scrollTop=0;try{window.scrollTo(0,0)}catch(e){}}
 function render(t){({home:rHome,programs:rPrograms,schedule:rSchedule,progress:rProgress,profile:rProfile})[t||TAB]()}
 const OV=[],OVR={};
 function ovShow(id,fn){OVR[id]=fn;const el=$(id);const fresh=OV.indexOf(id)<0;if(fresh)OV.push(id);el.style.zIndex=100+OV.indexOf(id);el.innerHTML=fn();el.classList.add('show');if(fresh)el.scrollTop=0;document.body.classList.add('locked')}
@@ -1273,14 +1351,14 @@ function setRows(r,k,si,ei){const e=r.sections[si].exs[ei];const m=e.mode||'weig
   if(!e.sets.length)return h+`<button class="btn btn-s btn-sm btn-w" style="margin-top:10px" onclick="addSet('${k}',${si},${ei})">${ic('plus',15)}Add a set</button>`;
   h+=`<div class="sx"><div class="${cl} sx-hd"><span>Set</span><span>Previous</span>${F.map(f=>`<span style="text-align:center">${fLabel(f,m)}</span>`).join('')}<span></span></div>`;let wn=0;
   e.sets.forEach((s,ti)=>{const lab=s.t==='work'?String(++wn):SET_LBL[s.t];const p=pv?pv.sets[ti]:null;const ex=[s.rpe!=null?'RPE '+s.rpe:'',s.rir!=null?'RIR '+s.rir:'',s.note].filter(Boolean).join(' · ');
-    h+=`<div class="${cl} ${s.done?'done':''}"><button class="sx-l ${s.t}" onclick="setMenu('${k}',${si},${ei},${ti})" aria-label="${SET_NAME[s.t]} ${ti+1}: options">${lab}</button><button class="sx-p" ${p?`onclick="usePrev('${k}',${si},${ei},${ti})" title="Tap to copy"`:'disabled'} aria-label="Previous: ${p?H(setTxt(p,m)):'none'}">${p?H(setTxt(p,m)):'—'}</button>${F.map(f=>`<input class="sx-i" inputmode="${f==='r'||f==='sec'?'numeric':'decimal'}" value="${H(fGet(s,f))}" placeholder="${H(p?fGet(p,f):fTarget(s,f))}" aria-label="${fLabel(f,m)}, set ${ti+1}" oninput="setField('${k}',${si},${ei},${ti},'${f}',this.value)">`).join('')}<button class="sx-c" onclick="toggleSet('${k}',${si},${ei},${ti})" aria-label="${s.done?'Undo':'Complete'} set ${ti+1}" aria-pressed="${s.done}">${ic('check',18)}</button></div>${ex?`<div class="sx-x">${H(ex)}</div>`:''}`});
+    h+=`<div class="${cl} ${s.done?'done':''} ${s.done&&JUST&&JUST.k===k&&JUST.si===si&&JUST.ei===ei&&JUST.ti===ti&&Date.now()-JUST.t<700?'just':''}"><button class="sx-l ${s.t}" onclick="setMenu('${k}',${si},${ei},${ti})" aria-label="${SET_NAME[s.t]} ${ti+1}: options">${lab}</button><button class="sx-p" ${p?`onclick="usePrev('${k}',${si},${ei},${ti})" title="Tap to copy"`:'disabled'} aria-label="Previous: ${p?H(setTxt(p,m)):'none'}">${p?H(setTxt(p,m)):'—'}</button>${F.map(f=>`<input class="sx-i" inputmode="${f==='r'||f==='sec'?'numeric':'decimal'}" value="${H(fGet(s,f))}" placeholder="${H(p?fGet(p,f):fTarget(s,f))}" aria-label="${fLabel(f,m)}, set ${ti+1}" oninput="setField('${k}',${si},${ei},${ti},'${f}',this.value)">`).join('')}<button class="sx-c" onclick="toggleSet('${k}',${si},${ei},${ti})" aria-label="${s.done?'Undo':'Complete'} set ${ti+1}" aria-pressed="${s.done}">${ic('check',18)}</button></div>${ex?`<div class="sx-x">${H(ex)}</div>`:''}`});
   return h+`<button class="btn btn-s btn-sm" style="margin-top:8px" onclick="addSet('${k}',${si},${ei})">${ic('plus',15)}Add set</button></div>`}
 const gx=(k,si,ei)=>ST.workoutLog[k].sections[si].exs[ei];
 function setField(k,si,ei,ti,f,v){const e=gx(k,si,ei);if(!e||!e.sets[ti])return;fPut(e.sets[ti],f,v);save();liveStats()}
 function usePrev(k,si,ei,ti){const e=gx(k,si,ei),pv=prevSets(e.n,k);if(!pv||!pv.sets[ti])return;fieldsFor(e.mode).forEach(f=>fPut(e.sets[ti],f,fGet(pv.sets[ti],f)));save();upd()}
 function isLastOpen(r){return!r.sections.some(s=>s.exs.some(e=>(e.sets||[]).some(z=>!z.done)))}
 function toggleSet(k,si,ei,ti){const r=ST.workoutLog[k],e=gx(k,si,ei),s=e.sets[ti];if(!s.done){const pv=prevSets(e.n,k),p=pv&&pv.sets[ti];fieldsFor(e.mode).forEach(f=>{if(fGet(s,f)===''&&p&&fGet(p,f)!=='')fPut(s,f,fGet(p,f))});const m=e.mode||'weight';if((m==='weight'||m==='bw'||m==='assist')&&s.r==null){toast('Enter your reps first');return}if(m==='time'&&s.sec==null){toast('Enter the duration first');return}if(m==='dist'&&s.dist==null&&s.sec==null){toast('Enter distance or time first');return}
-  s.done=true;s.at=Date.now();UNDO={k,si,ei,ti,n:e.n};if(!r.started)r.started=true;if(!r.startedAt&&k===todayS()){r.startedAt=new Date().toISOString();if(!r.timeIn)r.timeIn=nowHM()}if(ST.settings.autoRest!==false&&SESS===k&&!isLastOpen(r)&&!(e.group&&nextInGroup(r,si,ei)))restStart(e.rest||ST.settings.rest||90)}else{s.done=false;s.at=null}save();upd();if(s.done)undoToast(ti)}
+  s.done=true;s.at=Date.now();UNDO={k,si,ei,ti,n:e.n};JUST={k,si,ei,ti,t:Date.now()};if(!r.started)r.started=true;if(!r.startedAt&&k===todayS()){r.startedAt=new Date().toISOString();if(!r.timeIn)r.timeIn=nowHM()}if(ST.settings.autoRest!==false&&SESS===k&&!isLastOpen(r)&&!(e.group&&nextInGroup(r,si,ei)))restStart(e.rest||ST.settings.rest||90)}else{s.done=false;s.at=null}save();upd();if(s.done)undoToast(ti)}
 function nextInGroup(r,si,ei){const a=r.sections[si].exs,e=a[ei];const nx=a[ei+1];return!!(nx&&nx.group&&nx.group===e.group&&(nx.sets||[]).some(z=>!z.done))}
 function addSet(k,si,ei){const e=gx(k,si,ei);const last=e.sets[e.sets.length-1];const s=blankSet(e,last?last.t:'work');if(last){s.w=last.w;s.r=last.r;s.sec=last.sec;s.dist=last.dist;s.tr=last.tr;s.tsec=last.tsec;s.tdist=last.tdist}e.sets.push(s);save();upd()}
 function setMenu(k,si,ei,ti){const e=gx(k,si,ei),s=e.sets[ti];const ch=(arr,cur,fn)=>`<div class="chipset">${arr.map(([v,l])=>`<button class="chip ${String(cur)===String(v)?'on':''}" onclick="${fn}(${JSON.stringify(v)===undefined?'null':H(JSON.stringify(v))})">${l}</button>`).join('')}</div>`;SM={k,si,ei,ti};
@@ -1341,7 +1419,7 @@ function finishNow(){const k=SESS,r=ST.workoutLog[k];if(!r||r.completed)return;c
   ${newly.length?`<div class="pw-mini" style="border-color:var(--coral)">${pwBadge(newly[newly.length-1],44)}<div style="flex:1;text-align:left"><div class="cap" style="color:var(--coral-text)">Lifetime milestone unlocked</div><div style="font-weight:800;font-size:17px;margin-top:2px">${H(newly[newly.length-1].n)}</div><div class="small">${fmtMass(life)} lifted in total since you started.</div></div></div><button class="btn btn-s btn-w" style="margin-top:10px" onclick="shareCard('milestone',${J(newly[newly.length-1].n)})">${ic('upload',17)}Share milestone</button>`:st.vol>0?`<button class="btn btn-s btn-w" style="margin-top:10px" onclick="shareCard('session','${k}')">${ic('upload',17)}Share this workout</button>`:''}
   <div class="small" style="margin-top:12px">${s.cur>1?s.cur+'-day streak. ':''}Rest and recovery are part of the plan too.</div>
   ${feelHTML(k)}${newMilestonesHTML(k)}<button class="btn btn-p btn-w" style="margin-top:14px" onclick="$('finish').classList.remove('show');closeSession()">Done</button></div>`;
-  $('finish').classList.add('show')}
+  $('finish').classList.add('show');celebrate()}
 
 /* ---------- schedule exercise card ---------- */
 function xcard(r,k,si,ei,n){const e=r.sections[si].exs[ei];const info=exInfo(e.n);const st=exStatus(r,si,ei);const b=exBest(e);const ns=(e.sets||[]).length;const lg=b.sets?(b.w?'Best '+fmtW(b.w)+(b.r?' × '+b.r:''):b.sec?'Best '+fmtSec(b.sec):b.r?'Best '+b.r+' reps':'')+' · '+b.sets+'/'+ns+' sets':e.legacy?'Logged: '+legacyTxt(e):'';return `<button class="xcard" onclick="openEx(${J(e.n)},'${k}',${si},${ei})"><div class="xthumb">${art(exKind(info.muscle),'ex:'+e.n.toLowerCase(),'')}<span class="xnum">${n}</span></div><div class="xb"><div class="xn">${H(e.n)}${e.group?`<span class="lx-g">${H(e.group)}</span>`:''}${e.uni?'<span class="lx-g lx-side">Per side</span>':''}</div><div class="xm">${ns?ns+' sets':''}${ns?' · ':''}${H(e.s)} · ${H(info.muscle)}</div>${lg?`<div class="xl">${H(lg)}</div>`:''}</div><span class="spill ${XSC[st]}">${XSL[st]}</span></button>`}
@@ -1788,7 +1866,7 @@ function oSetup(){const d=setupDraft(),a=d.a;const L=stepList(a);if(d.i>=L.lengt
     <label class="lbl">Age range</label><div class="chipwrap">${AGES.map(x=>`<button class="chip ${a.age===x?'on':''}" onclick="SD.a.age=SD.a.age===${J(x)}?null:${J(x)};sdSave();ovRefresh()">${x}</button>`).join('')}<button class="chip ${a.age==='na'?'on':''}" onclick="SD.a.age='na';sdSave();ovRefresh()">Prefer not to say</button></div>
     <div class="row"><div><label class="lbl" for="su-h">Height (${bunit()})</label><input id="su-h" class="inp" inputmode="decimal" placeholder="Optional" value="${a.hcm?(bunit()==='in'?Math.round(a.hcm/2.54*10)/10:a.hcm):''}" onchange="setupBody('h',this.value)"></div><div><label class="lbl" for="su-w">Bodyweight (${unit()})</label><input id="su-w" class="inp" inputmode="decimal" placeholder="Optional" value="${a.wkg?toDisp(a.wkg):''}" onchange="setupBody('w',this.value)"></div></div><div class="small" style="margin-top:8px">Forge doesn’t use these for weight-loss targets. You can clear them in Profile.</div>`}
   const last=d.i===L.length-1;const canGo=id!=='path'||!!a.path;
-  return top+`<div class="obody setup-b"><div class="small" style="font-weight:650">Step ${d.i+1} of ${L.length}</div><h2 class="q-h">${q}</h2>${sub?`<p class="q-s">${sub}</p>`:''}<div class="qlist">${body}</div></div><div class="ofoot"><button class="btn btn-p btn-w" ${canGo?'':'disabled'} onclick="setupNext()">${last?(a.path==='guided'?'Find my program':'Finish'):'Continue'}</button></div>`}
+  const dirc=SDIR?' q-'+SDIR:'';SDIR=null;return top+`<div class="obody setup-b${dirc}"><div class="small" style="font-weight:650">Step ${d.i+1} of ${L.length}</div><h2 class="q-h">${q}</h2>${sub?`<p class="q-s">${sub}</p>`:''}<div class="qlist">${body}</div></div><div class="ofoot"><button class="btn btn-p btn-w" ${canGo?'':'disabled'} onclick="setupNext()">${last?(a.path==='guided'?'Find my program':'Finish'):'Continue'}</button></div>`}
 function daysAdvice(a){const n=(a.days||[]).length;if(!n)return'Pick at least one day, or skip and choose later.';const ex=a.exp;let t=`${n} day${n>1?'s':''} a week.`;if(n>=6)t+=' That’s a lot of training; make sure easy and rest days are built in.';else if(n<=2)t+=' Full-body sessions make the most of two days.';else if(ex==='new'||ex==='back')t+=n>4?' Starting with 3–4 days leaves time to recover while habits settle.':' A good rhythm while you build consistency.';else t+=' Enough to split the week by muscle groups if you like.';return t}
 function equipList(a){const have=a.equip||[];return `<div class="eqlist">${EQUIP.map(([g,items])=>{const all=items.every(([id])=>have.indexOf(id)>=0);return `<div class="eqg"><div class="eqg-h"><span>${g}</span><button class="link" onclick="setupEqGroup(${J(g)},${all?0:1})">${all?'Clear':'Select all'}</button></div>${items.map(([id,l])=>`<label class="check eqi"><input type="checkbox" ${have.indexOf(id)>=0?'checked':''} onchange="setupEq('${id}',this.checked)">${H(l)}</label>`).join('')}</div>`}).join('')}</div>`}
 function setupPick(key,v,multi){const a=SD.a;a[key]=v;if(key==='loc'){const p=PRESETS.find(x=>x[0]===v);a.equip=p[3].slice()}sdSave();ovRefresh()}
@@ -1797,9 +1875,9 @@ function setupFocus(m){const a=SD.a;a.focus=a.focus||[];const j=a.focus.indexOf(
 function setupEq(id,on){const a=SD.a;a.equip=a.equip||[];const j=a.equip.indexOf(id);if(on&&j<0)a.equip.push(id);if(!on&&j>=0)a.equip.splice(j,1);sdSave()}
 function setupEqGroup(g,on){const a=SD.a;a.equip=a.equip||[];EQUIP.find(x=>x[0]===g)[1].forEach(([id])=>{const j=a.equip.indexOf(id);if(on&&j<0)a.equip.push(id);if(!on&&j>=0)a.equip.splice(j,1)});sdSave();ovRefresh()}
 function setupBody(f,v){const n=parseFloat(String(v).replace(',','.'));const a=SD.a;if(f==='h'){if(!v){delete a.hcm}else if(isNaN(n)||n<=0){toast('Enter a number');return}else{const cm=bunit()==='in'?n*2.54:n;if(cm<90||cm>250){toast('That height looks off. Check the unit.');return}a.hcm=Math.round(cm*10)/10}}else{if(!v){delete a.wkg}else if(isNaN(n)||n<=0){toast('Enter a number');return}else{const kg=fromDisp(n);if(kg<25||kg>350){toast('That weight looks off. Check the unit.');return}a.wkg=Math.round(kg*10)/10}}sdSave()}
-function setupBack(){if(SD.i>0)SD.i--;sdSave();ovRefresh()}
+function setupBack(){SDIR='back';if(SD.i>0)SD.i--;sdSave();ovRefresh()}
 function setupNext(skip){const a=SD.a,L=stepList(a),id=L[SD.i];if(skip&&id&&id!=='path'){/* skipping keeps earlier answers, adds none */}
-  if(SD.i<L.length-1){SD.i++;sdSave();ovRefresh();return}finishSetup()}
+  if(SD.i<L.length-1){SDIR='fwd';SD.i++;sdSave();ovRefresh();return}finishSetup()}
 function finishSetup(){const a=SD.a;const prev=ST.setup||{};ST.setup=Object.assign({},a,{done:true,at:todayS()});
   if((a.days||[]).length){ST.settings.prefDays=a.days.slice();ST.settings.weeklyTarget=a.days.length}
   const gm={muscle:'muscle',strength:'strength',general:'fitness',mobility:'mobility',endurance:'endurance',cali:'strength',balanced:'fitness'};if(a.goal&&gm[a.goal])ST.settings.goal=gm[a.goal];
@@ -1862,7 +1940,7 @@ let UNDO=null,UNDO_T=null;
 function undoToast(ti){const u=$('undo-t');if(!u||!UNDO)return;u.innerHTML=`<span>Set ${ti+1} done</span><button onclick="undoSet()">Undo</button>`;u.classList.add('show');clearTimeout(UNDO_T);UNDO_T=setTimeout(()=>{u.classList.remove('show');UNDO=null},5000)}
 function undoSet(){const U=UNDO;if(!U)return;const r=ST.workoutLog[U.k];const e=r&&r.sections[U.si]&&r.sections[U.si].exs[U.ei];const s=e&&e.sets[U.ti];if(s&&s.done){s.done=false;s.at=null;ST.timer=null}UNDO=null;$('undo-t').classList.remove('show');save();upd();toast('Set unchecked')}
 function discardSheet(){openSheet(`<div class="sh-t">Discard this workout?</div><div class="sh-s">Sets, times and notes you logged for ${H(relDay(SESS))} are cleared. The workout stays on your schedule, so you can do it later.</div><button class="btn btn-d btn-w" style="margin-top:16px" onclick="discardSession()">${ic('trash',17)}Discard logged sets</button><button class="btn btn-s btn-w" style="margin-top:10px" onclick="closeSheet()">Keep training</button>`)}
-function discardSession(){const k=SESS,r=ST.workoutLog[k];if(!r)return;r.sections.forEach(s=>s.exs.forEach(e=>{e.sets=planSets(e)}));r.started=false;r.startedAt=null;r.endedAt=null;r.timeIn='';r.timeOut='';r.note='';r.completed=false;ST.openSess=null;ST.timer=null;save();closeSheet();if(OV.indexOf('o-guided')>=0)ovClose('o-guided');closeSession();toast('Workout discarded. It’s still on your schedule.')}
+function discardSession(){hideUndo();const k=SESS,r=ST.workoutLog[k];if(!r)return;r.sections.forEach(s=>s.exs.forEach(e=>{e.sets=planSets(e)}));r.started=false;r.startedAt=null;r.endedAt=null;r.timeIn='';r.timeOut='';r.note='';r.completed=false;ST.openSess=null;ST.timer=null;save();closeSheet();if(OV.indexOf('o-guided')>=0)ovClose('o-guided');closeSession();toast('Workout discarded. It’s still on your schedule.')}
 function finishSession(){const k=SESS,r=ST.workoutLog[k];if(!r||r.completed)return;let open=0,typed=[];r.sections.forEach(s=>s.exs.forEach(e=>(e.sets||[]).forEach(x=>{if(x.done)return;open++;if(x.r!=null||x.sec!=null||x.dist!=null)typed.push(x)})));
   if(!open||!totalEx(r)){finishNow();return}
   const none=sessStats(r).done===0;FIN_TYPED=typed;
@@ -1886,15 +1964,15 @@ let GP=null,GT=null;
 function gSets(r){const out=[];r.sections.forEach((s,si)=>s.exs.forEach((e,ei)=>(e.sets||[]).forEach((x,ti)=>out.push({si,ei,ti}))));return out}
 function gFirstOpen(r){const L=gSets(r);return L.find(p=>!r.sections[p.si].exs[p.ei].sets[p.ti].done)||L[L.length-1]||null}
 function openGuided(){const r=ST.workoutLog[SESS];if(!r)return;GP=gFirstOpen(r);if(!GP){toast('Add an exercise first');return}ovShow('o-guided',oGuided)}
-function gMove(d){const r=ST.workoutLog[SESS];const L=gSets(r);let i=L.findIndex(p=>p.si===GP.si&&p.ei===GP.ei&&p.ti===GP.ti);i=Math.max(0,Math.min(L.length-1,i+d));GP=L[i];gStop();ovRefresh()}
-function gDone(){const r=ST.workoutLog[SESS],e=r.sections[GP.si].exs[GP.ei],s=e.sets[GP.ti];if(s.done){gMove(1);return}toggleSet(SESS,GP.si,GP.ei,GP.ti);if(!s.done)return;const nx=gFirstOpen(r);if(nx&&!(nx.si===GP.si&&nx.ei===GP.ei&&nx.ti===GP.ti))GP=nx;gStop();ovRefresh()}
+function gMove(d){GDIR=d>0?'fwd':'back';const r=ST.workoutLog[SESS];const L=gSets(r);let i=L.findIndex(p=>p.si===GP.si&&p.ei===GP.ei&&p.ti===GP.ti);i=Math.max(0,Math.min(L.length-1,i+d));GP=L[i];gStop();ovRefresh()}
+function gDone(){const r=ST.workoutLog[SESS],e=r.sections[GP.si].exs[GP.ei],s=e.sets[GP.ti];if(s.done){gMove(1);return}toggleSet(SESS,GP.si,GP.ei,GP.ti);if(!s.done)return;const nx=gFirstOpen(r);if(nx&&!(nx.si===GP.si&&nx.ei===GP.ei&&nx.ti===GP.ti)){GP=nx;GDIR='fwd'}gStop();ovRefresh()}
 function gStart(sec){gStop();const end=Date.now()+sec*1000;GT={end,sec};GT.iv=setInterval(()=>{const l=Math.max(0,Math.ceil((GT.end-Date.now())/1000));const el=$('g-cd');if(el)el.textContent=fmtClock(l);if(l<=0){const r=ST.workoutLog[SESS],s=r&&r.sections[GP.si].exs[GP.ei].sets[GP.ti];if(s&&s.sec==null){s.sec=GT.sec;save()}try{navigator.vibrate&&navigator.vibrate([120,80,120])}catch(e){}gStop();ovRefresh()}},250);ovRefresh()}
 function gStop(){if(GT){clearInterval(GT.iv);GT=null}}
 function oGuided(){const k=SESS,r=ST.workoutLog[k];if(!r||!GP)return otop("ovClose('o-guided')",'Workout closed');const e=r.sections[GP.si].exs[GP.ei],s=e.sets[GP.ti];if(!s){GP=gFirstOpen(r);return oGuided()}
   const L=gSets(r),idx=L.findIndex(p=>p.si===GP.si&&p.ei===GP.ei&&p.ti===GP.ti),exList=[];r.sections.forEach((sec,si)=>sec.exs.forEach((x,ei)=>exList.push(si+'.'+ei)));const exI=exList.indexOf(GP.si+'.'+GP.ei)+1;
   const nxt=L.slice(idx+1).find(p=>!r.sections[p.si].exs[p.ei].sets[p.ti].done);const ne=nxt&&r.sections[nxt.si].exs[nxt.ei];const st=sessStats(r);const info=exInfo(e.n),m=e.mode||'weight',F=fieldsFor(m);
   const TYP={warm:'Warm-up set',work:'Working set',drop:'Drop set',fail:'To failure'};const target=s.tr?s.tr+' reps':s.tsec?fmtSec(s.tsec):s.tdist?distStr(s.tdist):e.s;
-  let h=`<div class="otop"><button class="ob" onclick="gStop();ovClose('o-guided')" aria-label="Back to the full list">${ic('list',22)}</button><div style="flex:1;min-width:0"><div class="otop-t">${H(r.name)}</div><div class="otop-s">Exercise ${exI} of ${exList.length} · ${st.done}/${st.sets} sets · <span id="g-el">${fmtClock(elapsedSec(r,k))}</span></div></div></div><div class="bar g-bar"><i style="width:${st.sets?st.done/st.sets*100:0}%"></i></div><div class="obody gbody">`;
+  let h=`<div class="otop"><button class="ob" onclick="gStop();ovClose('o-guided')" aria-label="Back to the full list">${ic('list',22)}</button><div style="flex:1;min-width:0"><div class="otop-t">${H(r.name)}</div><div class="otop-s">Exercise ${exI} of ${exList.length} · ${st.done}/${st.sets} sets · <span id="g-el">${fmtClock(elapsedSec(r,k))}</span></div></div></div><div class="bar g-bar"><i style="width:${st.sets?st.done/st.sets*100:0}%"></i></div><div class="obody gbody${GDIR?' q-'+GDIR:''}">`;GDIR=null;
   h+=`<div class="g-media">${art(exKind(info.muscle),'ex:'+e.n.toLowerCase(),'hero ex-hero')}</div><div class="g-name"><button class="link" style="font-size:22px;font-weight:800;color:var(--text)" onclick="openEx(${J(e.n)},'${k}',${GP.si},${GP.ei})">${H(e.n)}</button>${e.uni?'<span class="tag">Per side</span>':''}</div>`;
   h+=`<div class="g-set">Set ${GP.ti+1} of ${e.sets.length} · ${TYP[s.t]||'Set'} · target ${H(target)}</div>`;
   h+=`<div class="g-fields">${F.map(f=>`<label class="g-f"><span>${fLabel(f,m)}${e.uni&&f==='w'?' per side':''}</span><input class="inp" inputmode="decimal" value="${H(fGet(s,f))}" placeholder="${H(fTarget(s,f)||'—')}" onchange="gField('${f}',this.value)" ${s.done?'disabled':''}></label>`).join('')}</div>`;
@@ -1971,6 +2049,17 @@ function restoreV2(){let raw=null;try{raw=localStorage.getItem('forge1-v2-copy')
 function eqChips(list){return list.length?list.map(x=>`<span class="tag">${H(EQ_NAME[x]||x)}</span>`).join(''):'<span class="tag">No equipment</span>'}
 function progEquipHTML(p){const have=ST.setup&&Array.isArray(ST.setup.equip)?ST.setup.equip:null;const need=progEquip(p,have);let fit='';if(have){const r=evalProgram(p,{equip:have});fit=r.ok?`<div class="small" style="margin-top:6px">${r.swaps.length?`Works with your equipment after ${r.swaps.length} swap${r.swaps.length>1?'s':''}.`:'Works with the equipment you have.'}</div>`:`<div class="small" style="margin-top:6px;color:var(--danger)">${H(r.why[0])}.</div>`}return `<div class="cap" style="margin:4px 0 8px">Equipment</div><div class="chipwrap">${eqChips(need)}</div>${fit}<div style="height:12px"></div>`}
 function dayEquipHTML(d){const set=[];(d.sections||[]).forEach(s=>s.exs.forEach(e=>(exReq(e.n)||[]).forEach(g=>{if(set.indexOf(g[0])<0)set.push(g[0])})));return `<div class="chipwrap" style="margin:4px 0 4px">${eqChips(set)}</div>`}
+
+/* =====================================================================
+   MOTION — runs on screen changes only, never while you type or log.
+   Everything is skipped when the phone asks for reduced motion.
+   ===================================================================== */
+let SDIR=null,GDIR=null,JUST=null;
+function motionEnter(t,pv){if(RM())return;const sc=$('t-'+t);if(!sc)return;const ids=TABS.map(x=>x[0]);const d=ids.indexOf(t)>=ids.indexOf(pv)?'r':'l';sc.classList.remove('enter','stag','from-l','from-r');void sc.offsetWidth;
+  [...sc.children].forEach((el,i)=>el.style.setProperty('--i',Math.min(i,10)));sc.classList.add('enter','stag',pv&&pv!==t?'from-'+d:'from-r');clearTimeout(sc._mt);sc._mt=setTimeout(()=>sc.classList.remove('enter','stag','from-l','from-r'),900);countUp(sc)}
+function countUp(root){if(RM())return;root.querySelectorAll('.stat-v,.m3-v,.cnt').forEach(el=>{const tn=[...el.childNodes].find(n=>n.nodeType===3&&/\d/.test(n.nodeValue));if(!tn)return;const m=tn.nodeValue.match(/^(\s*)([\d,]+(?:\.\d+)?)(.*)$/s);if(!m)return;const raw=m[2],target=parseFloat(raw.replace(/,/g,''));if(!isFinite(target)||target<=1)return;const dec=(raw.split('.')[1]||'').length,comma=raw.indexOf(',')>=0||target>=1000;const fmt=v=>{const s=v.toFixed(dec);return comma?Number(s).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}):s};const t0=performance.now(),dur=650;const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);tn.nodeValue=m[1]+fmt(target*e)+m[3];if(p<1)requestAnimationFrame(step)};tn.nodeValue=m[1]+fmt(0)+m[3];requestAnimationFrame(step)})}
+function hideUndo(){const u=$('undo-t');if(u)u.classList.remove('show');clearTimeout(UNDO_T);UNDO=null}
+function celebrate(){hideUndo();if(RM())return;const b=document.querySelector('#finish .fbadge');if(!b)return;const cols=['var(--coral)','#FFB547','#FF8A65','var(--coral-text)'];for(let i=0;i<18;i++){const s=document.createElement('i');s.className='burst';const a=(i/18)*Math.PI*2+(i%2?0.18:0),dist=70+(i%3)*22;s.style.setProperty('--x',Math.cos(a)*dist+'px');s.style.setProperty('--y',Math.sin(a)*dist+'px');s.style.background=cols[i%cols.length];s.style.animationDelay=(0.12+(i%4)*0.03)+'s';if(i%3===0)s.style.borderRadius='2px';b.appendChild(s)}setTimeout(()=>b.querySelectorAll('.burst').forEach(s=>s.remove()),1500)}
 
 /* ================= BOOT ================= */
 load();ST.exVideos=ST.exVideos||{};ST.settings=Object.assign({},SET_DEF,ST.settings);applyTheme();
