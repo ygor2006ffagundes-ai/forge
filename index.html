@@ -435,10 +435,12 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 ::-webkit-scrollbar{width:0;height:0;display:none}
 
 /* ---- Visual upgrade: image presentation ---- */
+/* iOS Safari gives time/date fields a fixed minimum width; let them shrink to their column */
+input[type=time].inp,input[type=date].inp{display:block;min-width:0;max-width:100%;text-align:left}
+input[type=time].inp::-webkit-date-and-time-value,input[type=date].inp::-webkit-date-and-time-value{text-align:left;margin:0}
 .art.photo{background-color:var(--soft);background-size:cover;background-position:center;background-repeat:no-repeat}
 .art.photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .2s ease}
 .art.photo>img.ld{opacity:1}
-.art.photo.prog-art>img{object-position:center 40%}
 .art.ex-art.k-photo{background-color:#fff}
 .art.ex-art.k-photo>img{object-fit:contain;background:#fff}
 .art.hero.ex-hero{height:auto;aspect-ratio:1/1;max-height:min(72vw,440px);width:100%}
@@ -461,7 +463,7 @@ html,body,*{scrollbar-width:none;-ms-overflow-style:none}
 .refph summary{font-weight:650;font-size:14px;cursor:pointer;min-height:30px;display:flex;align-items:center}
 .refgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .refgrid img{width:100%;aspect-ratio:3/2;object-fit:contain;background:#fff center/contain no-repeat;border-radius:10px}
-.scard>.art{height:128px}
+.scard>.art{height:150px}
 .pcard>.art{width:108px;min-height:120px}
 html[data-theme=dark] .art.photo,html[data-theme=dark] .demo,html[data-theme=dark] .refgrid img{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 @media (prefers-reduced-motion:reduce){.art.photo>img,.demo img{transition:none}}
@@ -1385,6 +1387,8 @@ const XHI={"bench press":["assets/instructional/bench-press/0.webp","assets/inst
 const XNOTE={"upright row":"Source frames may show raised position before lowered one. Label positions after review instead of assuming array order.","pike push-up":"Static starting position (hips raised). Use video for full movement.","handstand hold":"Chest-to-wall assisted hold; not a freestanding handstand or push-up.","leg curl":"Lying leg curl variant; label accordingly.","calf raises":"New machine cover gives clearer equipment and body framing; existing photos retained for reference, not the new primary cover.","walking lunge":"New dumbbell cover matches written equipment; original Free Exercise DB sequence is bodyweight, retain only as labeled alternative.","pistol squat":"New unweighted cover; prior sequence used kettlebell, keep as alternative only.","plank":"Use frame 1 (index 1, held pose) for card thumbnail, not kneeling preparation.","stir the pot":"Static forearm plank on stability ball; circular movement not shown.","hanging leg raise":"Original depicts bent-knee variation; label as regression, not straight-leg version.","l-sit hold":"Parallette hold. Video for regressions and technique.","wrist curl":"Original demonstrates forearms supported on bench, a setup variation.","kettlebell swing":"New two-handed cover; prior sequence used one arm, keep as alternative only.","burpee":"High-plank phase of no-push-up burpee; static phase is not the complete exercise.","cardio":"Generic cardio category cover, not a single exercise or workout prescription.","incline walk":"New incline treadmill cover; original demonstrates treadmill walking with unclear incline.","easy run":"Treadmill example; valid alternative to outdoor run.","tempo run":"Treadmill example; does not demonstrate intensity or pacing by itself.","cat-cow":"New cow-position cover; prior photos are Cat Stretch, not a full two-phase cat-cow sequence.","world's greatest stretch":"Source shows lunge/elbow phase; does not document entire rotation. Label partial demonstration.","thoracic rotation":"Open position of side-lying open-book rotation; use actual video for motion.","hamstring stretch":"New standing heel-on-step stretch matches written instructions; old photos show supine variant.","deep squat hold":"Static bodyweight squat hold.","pigeon stretch":"Upright variation; written instructions show lowering chest as an option."};
 /* More technique videos (from the Visual Upgrade candidate list). Each ID checked with YouTube oEmbed on 2026-11-29: title and channel match the exercise. */
 const VIDEOS2={"db chest press": ["EYKZyUM5jNI", "Dumbbell Bench Press", "UWYO Campus Recreation", ""], "db row": ["LIOwNQJj818", "Dumbbell Single Arm Row with Bench", "UWYO Campus Recreation", ""], "shoulder press": ["pKVnjDcn-bc", "Standing Barbell Military Press", "UWYO Campus Recreation", ""], "squat": ["6_714nCAYjU", "Barbell Back Squat", "UWYO Campus Recreation", ""], "handstand hold": ["H3JRaep2lUE", "Demo: Handstand Wall Hold", "moveSKILL", ""], "stir the pot": ["iohZxBFnTbo", "Stability Ball Stir The Pot | Exercise Demo", "QuickCoach", ""], "med ball slam": ["EsAhU1jHpiQ", "Med Ball Slams (Exercise Library)", "Horton Barbell", ""], "incline walk": ["9ccVxEvWtpA", "How to properly walk on incline on a treadmill", "VIVEHealthandFitness", ""], "easy run": ["xAAoPPCkQ_Y", "How to use conversation pace when running easy", "Jacob Thomson", "Explains easy-run pacing"], "tempo run": ["OjRlt9VoR9E", "Tempo Running Explained", "Global Triathlon Network", "Explains tempo-run effort"], "hip flexor stretch": ["aCWCxkFJ89c", "How to Do a Half Kneeling Hip Flexor Stretch", "Your House Fitness", ""], "thoracic rotation": ["XwYRaloCdr8", "Thoracic Open Book Stretch", "Physical Therapy First", "Side-lying open-book version"], "hamstring stretch": ["12OXPVL_zxk", "Walk With Ease: Standing Hamstring Stretch", "Arthritis Foundation", ""], "deep squat hold": ["Kmw-axo_mo4", "Deep Squat Hold Exercise", "Health by Science", ""]};
+/* Where each program cover is anchored when cropped to a wide card (percent from top), so faces stay in frame. */
+const PFOCUS={original:6,p_cali:3};
 
 
 /* =====================================================================
@@ -1413,8 +1417,8 @@ const photoOf=k=>{const r=imgFor(k,'thumb');return r&&r.src||''};
 function exFrames(name){const n=String(name||'').toLowerCase();const own=ST.photos['ex:'+n];if(own==='none')return[];if(own)return[own];const c=customEx(name);if(c&&Array.isArray(c.img)&&c.img.length)return c.img;if(XCOVER[n])return[XCOVER[n].t];const m=MEDIA_L[n];return m?m.img:[]}
 const cssu=u=>H(String(u).replace(/'/g,'%27').replace(/"/g,'%22'));
 function art(kind,key,cls){const hero=/\bhero\b/.test(cls||'');const r=imgFor(key,hero?'full':'thumb');
-  if(r&&r.src){const ty=key.indexOf('prog:')===0?'prog-art':'ex-art';const lo=r.lo&&r.lo!==r.src?` style="background-image:url('${cssu(r.lo)}')"`:'';
-    return `<div class="art photo ${ty} k-${r.kind} ${cls||''}"${lo}><img src="${H(r.src)}" alt="${H(r.alt||'')}" ${hero?'decoding="async"':'loading="lazy" decoding="async"'} onload="this.classList.add('ld')" onerror="artErr(this)"></div>`}
+  if(r&&r.src){const ty=key.indexOf('prog:')===0?'prog-art':'ex-art';const lo=r.lo&&r.lo!==r.src?` style="background-image:url('${cssu(r.lo)}')"`:'';const fy=key.indexOf('prog:')===0&&r.kind==='cover'?` style="object-position:center ${PFOCUS[key.slice(5)]!=null?PFOCUS[key.slice(5)]:20}%"`:'';
+    return `<div class="art photo ${ty} k-${r.kind} ${cls||''}"${lo}><img src="${H(r.src)}"${fy} alt="${H(r.alt||'')}" ${hero?'decoding="async"':'loading="lazy" decoding="async"'} onload="this.classList.add('ld')" onerror="artErr(this)"></div>`}
   return `<div class="art ${cls||''}" aria-hidden="true"><svg class="ico art-ic" viewBox="0 0 24 24">${ART[kind]||ART.hypertrophy}</svg></div>`}
 function artErr(im){const p=im.parentNode;im.remove();if(p&&!p.style.backgroundImage){p.classList.remove('photo');p.classList.add('img-err');p.innerHTML='<svg class="ico art-ic" viewBox="0 0 24 24">'+ART.hypertrophy+'</svg>'}}
 function setPhoto(v){if(PH==='profile')ST.profile.photo=v;else if(v)ST.photos[PH]=v;else delete ST.photos[PH];if(!save()){return}closeSheet();upd();toast(v==='none'?'Photo hidden':v?'Photo saved':'Default restored')}
