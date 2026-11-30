@@ -1,0 +1,70 @@
+/* Forge offline cache. Bump VERSION when publishing a new build. */
+const VERSION='forge-v4-2026-11-29b';
+const PRECACHE=[
+"./",
+"index.html",
+"assets/programs/new4.webp",
+"assets/programs/original.webp",
+"assets/programs/p_cali.webp",
+"assets/programs/p_cardio.webp",
+"assets/programs/p_core.webp",
+"assets/programs/p_endu.webp",
+"assets/programs/p_func.webp",
+"assets/programs/p_hyper.webp",
+"assets/programs/p_mob.webp",
+"assets/programs/p_strength.webp",
+"assets/programs/ppl.webp",
+"assets/programs/ul.webp",
+"assets/thumbs/programs/new4.webp",
+"assets/thumbs/programs/original.webp",
+"assets/thumbs/programs/p_cali.webp",
+"assets/thumbs/programs/p_cardio.webp",
+"assets/thumbs/programs/p_core.webp",
+"assets/thumbs/programs/p_endu.webp",
+"assets/thumbs/programs/p_func.webp",
+"assets/thumbs/programs/p_hyper.webp",
+"assets/thumbs/programs/p_mob.webp",
+"assets/thumbs/programs/p_strength.webp",
+"assets/thumbs/programs/ppl.webp",
+"assets/thumbs/programs/ul.webp",
+"assets/thumbs/covers/burpee.webp",
+"assets/thumbs/covers/calf-raises.webp",
+"assets/thumbs/covers/cardio.webp",
+"assets/thumbs/covers/cat-cow.webp",
+"assets/thumbs/covers/deep-squat-hold.webp",
+"assets/thumbs/covers/hamstring-stretch.webp",
+"assets/thumbs/covers/handstand-hold.webp",
+"assets/thumbs/covers/incline-walk.webp",
+"assets/thumbs/covers/kettlebell-swing.webp",
+"assets/thumbs/covers/l-sit-hold.webp",
+"assets/thumbs/covers/pigeon-stretch.webp",
+"assets/thumbs/covers/pike-push-up.webp",
+"assets/thumbs/covers/pistol-squat.webp",
+"assets/thumbs/covers/stir-the-pot.webp",
+"assets/thumbs/covers/thoracic-rotation.webp",
+"assets/thumbs/covers/walking-lunge.webp",
+"assets/exercise-covers/burpee.webp",
+"assets/exercise-covers/calf-raises.webp",
+"assets/exercise-covers/cardio.webp",
+"assets/exercise-covers/cat-cow.webp",
+"assets/exercise-covers/deep-squat-hold.webp",
+"assets/exercise-covers/hamstring-stretch.webp",
+"assets/exercise-covers/handstand-hold.webp",
+"assets/exercise-covers/incline-walk.webp",
+"assets/exercise-covers/kettlebell-swing.webp",
+"assets/exercise-covers/l-sit-hold.webp",
+"assets/exercise-covers/pigeon-stretch.webp",
+"assets/exercise-covers/pike-push-up.webp",
+"assets/exercise-covers/pistol-squat.webp",
+"assets/exercise-covers/stir-the-pot.webp",
+"assets/exercise-covers/thoracic-rotation.webp",
+"assets/exercise-covers/walking-lunge.webp"
+];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(PRECACHE)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION&&k.indexOf('forge-')===0).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);if(u.origin!==location.origin)return;
+  /* the app page: newest from the network, cached copy when offline */
+  if(r.mode==='navigate'||u.pathname.endsWith('/index.html')){e.respondWith(fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(VERSION).then(c=>c.put('index.html',cp))}return res}).catch(()=>caches.match('index.html')));return}
+  /* images never change name: cache first, store on first view */
+  if(u.pathname.indexOf('/assets/')>=0){e.respondWith(caches.match(r).then(hit=>hit||fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(VERSION).then(c=>c.put(r,cp))}return res})));return}
+});
