@@ -2243,7 +2243,7 @@ function restRenderAll(){const s=$('rt');if(s)s.innerHTML=restCard('s');const g=
 function timerHTML(){return restCard('s')}
 
 /* one tick for every place the timer shows */
-function restTick(){const T=ST.timer;if(!T){if(RC_PREV){RC_PREV=null;restRenderAll()}return}
+function restTick(){const T=ST.timer;if(!T){if(RC_PREV){RC_PREV=null;ST.restRev=(ST.restRev||0)+1;save();restSyncOut();restRenderAll()}return}
   const st=restState(),l=restLeft();
   if(st==='ready'&&!T.fired){T.fired=true;T.readyAt=Date.now();save();restSyncOut();restDone();RC_PREV=st;restRenderAll();return}
   if(st==='ready'&&T.readyAt&&Date.now()-T.readyAt>180000){ST.timer=null;restChange();return} /* a stale “ready” clears itself */
