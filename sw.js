@@ -1,5 +1,5 @@
 /* Ginou offline cache. Bump VERSION when publishing a new build. */
-const VERSION='ginou-v1-2026-11-30';
+const VERSION='ginou-v2-2026-12-02';
 const PRECACHE=[
 "./",
 "index.html",
@@ -212,3 +212,17 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;c
   /* images never change name: cache first, store on first view */
   if(u.pathname.indexOf('/assets/')>=0){e.respondWith(caches.match(r).then(hit=>hit||fetch(r).then(res=>{if(res.ok){const cp=res.clone();caches.open(VERSION).then(c=>c.put(r,cp))}return res})));return}
 });
+
+/* rest timer notification: +time and Skip work without opening the app (Android). Shared state lives in Cache Storage. */
+const RS_CACHE='gn-rest-state';
+function rsTime(t){try{return new Date(t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}catch(e){return''}}
+async function rsAction(a,n){const c=await caches.open(RS_CACHE);const r=await c.match('state');if(!r){n.close();return}const s=await r.json();const T=s.timer;const now=Date.now();
+  if(!T){n.close();return}
+  if(a==='skip'){s.timer=null}
+  else if(a==='add'){const d=s.step||15;if(T.paused){T.left=Math.max(0,T.left+d);T.dur=Math.max(T.dur,T.left)}else if(T.end<=now){T.end=now+d*1000;T.dur=d;T.fired=false;T.readyAt=null}else{T.end+=d*1000;T.dur=T.dur+d}}
+  s.rev=(s.rev||0)+1;s.from='sw';await c.put('state',new Response(JSON.stringify(s),{headers:{'Content-Type':'application/json'}}));
+  n.close();
+  if(s.timer){const step=s.step||15;await self.registration.showNotification(s.title||'Resting',{tag:'ginou-rest',renotify:false,silent:true,body:'Ready at '+rsTime(s.timer.end)+(s.sub?' · '+s.sub.split(' · ')[0]:''),timestamp:s.timer.end,icon:'icons/icon-192.png',badge:'assets/brand/mono.png',data:{rest:1},actions:[{action:'add',title:'+'+step+' s'},{action:'skip',title:'Skip'}]})}
+  const cl=await self.clients.matchAll({type:'window',includeUncontrolled:true});cl.forEach(w=>w.postMessage({type:'rest-sync'}))}
+async function rsFocus(){const cl=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(const w of cl){if('focus' in w){try{return await w.focus()}catch(e){}}}if(self.clients.openWindow)return self.clients.openWindow('./')}
+self.addEventListener('notificationclick',e=>{const n=e.notification,a=e.action;if(n.tag==='ginou-rest'&&(a==='add'||a==='skip')){e.waitUntil(rsAction(a,n));return}n.close();e.waitUntil(rsFocus())});
