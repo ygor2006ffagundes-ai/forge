@@ -6,7 +6,7 @@ const sh = c => execSync(c, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 let pass = 0, fail = 0;
 const T = (n, ok, x) => { console.log((ok ? 'PASS' : 'FAIL') + ' - ' + n + (x !== undefined ? ' (' + String(typeof x === 'string' ? x : JSON.stringify(x)).slice(0, 300) + ')' : '')); ok ? pass++ : fail++; };
-const notif = () => { const d = sh('adb shell dumpsys notification --noredact'); const i = d.indexOf('pkg=' + PKG); return i < 0 ? '' : d.slice(i, i + 6000); };
+const notif = () => { let d = ''; try { d = sh('adb shell dumpsys notification --noredact'); } catch (e) { return ''; } const i = d.indexOf('pkg=' + PKG); return i < 0 ? '' : d.slice(i, i + 6000); };
 const until = async (fn, ms = 8000) => { const t = Date.now(); let v; while (Date.now() - t < ms) { v = fn(); if (v) return v; await sleep(400); } return v; };
 
 async function connect() {
