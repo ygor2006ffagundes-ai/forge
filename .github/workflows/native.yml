@@ -70,6 +70,32 @@ jobs:
           git config user.name "ginou-bot" && git config user.email "ginou-bot@users.noreply.github.com"
           git add ginou-test.apk && git commit -qm "Ginou test build ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" apk
+  android-test:
+    name: Android emulator test
+    needs: android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: native }
+      - uses: actions/download-artifact@v4
+        with: { name: ginou-android, path: apk }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: cd app && npm install --no-save --no-audit --no-fund playwright-core@1
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: |
+            adb install -r apk/app-debug.apk
+            cd app && node test/android-e2e.mjs
   ios:
     name: iPhone app (compile check)
     needs: prepare

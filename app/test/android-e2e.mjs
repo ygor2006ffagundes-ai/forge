@@ -1,0 +1,86 @@
+// Runs on an Android emulator in GitHub Actions: drives the real Ginou app (WebView via Chrome DevTools)
+// and checks the system notification with adb. Each check prints PASS/FAIL.
+import { chromium } from 'playwright-core';
+import { execSync } from 'node:child_process';
+const PKG = 'com.ygorfagundes.ginou';
+const sh = c => execSync(c, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+let pass = 0, fail = 0;
+const T = (n, ok, x) => { console.log((ok ? 'PASS' : 'FAIL') + ' - ' + n + (x !== undefined ? ' (' + String(typeof x === 'string' ? x : JSON.stringify(x)).slice(0, 300) + ')' : '')); ok ? pass++ : fail++; };
+const notif = () => { const d = sh('adb shell dumpsys notification --noredact'); const i = d.indexOf('pkg=' + PKG); return i < 0 ? '' : d.slice(i, i + 6000); };
+const until = async (fn, ms = 8000) => { const t = Date.now(); let v; while (Date.now() - t < ms) { v = fn(); if (v) return v; await sleep(400); } return v; };
+
+async function connect() {
+  for (let i = 0; i < 30; i++) {
+    const socks = sh('adb shell cat /proc/net/unix').match(/@?(webview_devtools_remote_\d+)/);
+    if (socks) { sh(`adb forward tcp:9222 localabstract:${socks[1]}`); break; }
+    await sleep(1000);
+  }
+  for (let i = 0; i < 20; i++) {
+    try { const b = await chromium.connectOverCDP('http://127.0.0.1:9222'); const ctx = b.contexts()[0]; const p = ctx.pages().find(x => /localhost/.test(x.url())) || ctx.pages()[0]; if (p) return { b, p }; } catch (e) {}
+    await sleep(1000);
+  }
+  throw new Error('Could not reach the Ginou WebView');
+}
+
+sh(`adb shell pm grant ${PKG} android.permission.POST_NOTIFICATIONS`);
+try { sh(`adb shell appops set ${PKG} SCHEDULE_EXACT_ALARM allow`); } catch (e) {}
+sh(`adb shell am start -W -n ${PKG}/.MainActivity`);
+await sleep(6000);
+const { b, p } = await connect();
+await p.waitForFunction(() => typeof ST !== 'undefined' && typeof restStart === 'function', null, { timeout: 30000 });
+
+let r = await p.evaluate(() => ({ nat: !!NAT, sw: !!(navigator.serviceWorker && navigator.serviceWorker.controller) }));
+T('app runs Ginou with the native rest timer bridge', r.nat && !r.sw, r);
+r = await p.evaluate(async () => await NAT.status());
+T('plugin reports Android status', r && r.platform === 'android' && r.notifications === 'granted', r);
+
+await p.evaluate(() => { sessionStorage.setItem('ginou-splash', '1'); ST.setup = { done: true }; document.querySelectorAll('.wel,#wel').forEach(e => e.remove()); const t = todayS(); ST.workoutLog[t] = recFromDay(getProg('ppl'), 0); save(); startSession(t); const e = gx(t, 0, 0); e.sets[0].r = 8; e.sets[0].w = 40; toggleSet(t, 0, 0, 0); });
+let n = await until(() => { const x = notif(); return /Resting · Chest press/.test(x) ? x : ''; });
+T('Lock Screen notification: exercise, sets and next set', /Resting · Chest press/.test(n) && /Set 1 of 4 done/.test(n) && /Next: set 2 of 4/.test(n), n.slice(0, 600));
+T('notification counts down by itself (chronometer)', /android\.chronometerCountDown=true/.test(n) && /android\.showChronometer=true/.test(n));
+T('notification is ongoing and public on the Lock Screen', /ONGOING_EVENT|flags=0x[0-9a-f]*2/.test(n) && /vis=PUBLIC/.test(n));
+T('buttons: −15, +15, Skip', /"−15"/.test(n) && /"\+15"/.test(n) && /"Skip"/.test(n), (n.match(/actions=\{[\s\S]{0,400}/) || [''])[0]);
+T('asks to be promoted to a Live Update (Android 16 status bar chip)', /requestPromotedOngoing=true/.test(n));
+const alarms = sh('adb shell dumpsys alarm');
+T('end-of-rest alarm scheduled', alarms.includes(PKG) && /REST_END/.test(alarms));
+
+const end0 = await p.evaluate(() => ST.timer.end);
+// tap +15 in the notification shade, like a person would
+sh('adb shell cmd statusbar expand-notifications'); await sleep(1500);
+let tapped = false;
+for (let i = 0; i < 3 && !tapped; i++) {
+  sh('adb shell uiautomator dump /sdcard/ui.xml'); const ui = sh('adb shell cat /sdcard/ui.xml');
+  const m = ui.match(/text="\+15"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/) || ui.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"[^>]*text="\+15"/);
+  if (m) { const [x1, y1, x2, y2] = m.slice(1).map(Number); sh(`adb shell input tap ${(x1 + x2) >> 1} ${(y1 + y2) >> 1}`); tapped = true; }
+  else { await sleep(1200); }
+}
+T('found the +15 button in the notification shade', tapped);
+await sleep(2000);
+sh('adb shell cmd statusbar collapse');
+r = await p.evaluate(() => ST.timer && ST.timer.end);
+T('+15 tapped in the notification updates the workout in the app', r - end0 >= 14000 && r - end0 <= 16000, r - end0);
+
+await p.evaluate(() => restToggle());
+n = await until(() => { const x = notif(); return /Paused · Chest press/.test(x) ? x : ''; });
+T('pause in the app shows Paused with Resume on the Lock Screen', /Paused · Chest press/.test(n) && /"Resume"/.test(n));
+await p.evaluate(() => restToggle());
+
+await p.evaluate(() => restSkip());
+n = await until(() => !/ginou/.test(notif().slice(0, 200)) || !/Resting|Paused|Ready/.test(notif()) ? 'gone' : '');
+T('skip in the app removes the notification', n === 'gone');
+
+// rest ends while Ginou is in the background
+await p.evaluate(() => { restStart(6); });
+await sleep(800);
+sh('adb shell input keyevent KEYCODE_HOME');
+n = await until(() => { const x = notif(); return /Ready for your next set/.test(x) ? x : ''; }, 20000);
+T('rest ending in the background shows “Ready for your next set”', /Ready for your next set/.test(n), n.slice(0, 400));
+T('the ready alert uses the sound channel', /rest_done\b/.test(n) || /channel=rest_done[^_]/.test(n), (n.match(/channel=[^\s,]*/) || [''])[0]);
+sh(`adb shell am start -n ${PKG}/.MainActivity`); await sleep(2500);
+r = await p.evaluate(() => ({ st: restState(), card: !!document.querySelector('.rc.ready, #rmini.show .rm-b.ready') }));
+T('back in the app, the rest card shows Ready', r.st === 'ready', r);
+
+console.log(`\n${pass} pass, ${fail} fail`);
+await b.close().catch(() => {});
+process.exit(fail ? 1 : 0);
