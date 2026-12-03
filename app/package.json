@@ -1,0 +1,19 @@
+{
+  "name": "ginou-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ginou as an iPhone and Android app, with the rest timer on the Lock Screen",
+  "scripts": {
+    "web": "node scripts/sync-web.mjs",
+    "ios": "node scripts/sync-web.mjs && npx cap sync ios && npx cap open ios",
+    "android": "node scripts/sync-web.mjs && npx cap sync android && npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}

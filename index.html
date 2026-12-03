@@ -730,6 +730,73 @@ body.has-strip .screen{padding-bottom:172px}
   .toast{left:calc(50% + 118px);bottom:32px}
   .finish{left:236px}
 }
+
+/* ---- Rest timer 2: glass card, capsule controls, floating pill ---- */
+:root,[data-theme=light]{--rc-bg:rgba(255,255,255,.72);--rc-line:rgba(16,22,38,.1);--rc-hi:rgba(255,255,255,.95);--rc-glow:rgba(232,87,46,.16);--rc-shadow:0 18px 40px -22px rgba(16,24,40,.35),0 2px 6px rgba(16,24,40,.05)}
+[data-theme=dark]{--rc-bg:rgba(32,35,42,.72);--rc-line:rgba(255,255,255,.1);--rc-hi:rgba(255,255,255,.08);--rc-glow:rgba(255,100,59,.2);--rc-shadow:0 18px 40px -20px rgba(0,0,0,.8)}
+.rc{position:relative;overflow:hidden;margin-bottom:10px;padding:14px 14px 12px;border-radius:26px;background:radial-gradient(120% 90% at 100% 0%,var(--rc-glow),transparent 55%),var(--rc-bg);border:1px solid var(--rc-line);box-shadow:inset 0 1px 0 var(--rc-hi),var(--rc-shadow);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);transform-origin:50% 100%}
+.rc-top{display:flex;align-items:center;gap:10px;min-width:0}
+.rc-st{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:12px;background:var(--coral-soft);color:var(--coral-text);font-size:11px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;flex-shrink:0}
+.rc-dot{width:6px;height:6px;border-radius:3px;background:currentColor}
+.rc.paused .rc-st{background:var(--soft);color:var(--muted)}
+.rc-ex{flex:1;min-width:0;text-align:right;font-size:13px;font-weight:650;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-mid{position:relative;display:flex;align-items:center;gap:12px;margin:8px 0 12px}
+.rc-txt{position:relative;flex:1;min-width:0}
+.rc-t{font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;color:var(--text);transform-origin:0 70%}
+.rc-t.rdy{font-size:23px;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+.rc.paused .rc-t{color:var(--muted)}
+.rc-sub{margin-top:6px;font-size:13px;font-weight:650;color:var(--text)}
+.rc-nx{margin-top:2px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-ring{width:78px;height:78px;flex-shrink:0;transform:rotate(-90deg)}
+.rc-tr{fill:none;stroke:var(--soft2);stroke-width:8}
+.rc-pr{fill:none;stroke:var(--coral);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .3s linear}
+.rc.paused .rc-pr{stroke:var(--muted2)}
+.rc-ok{position:absolute;right:24px;top:50%;margin-top:-15px;color:var(--coral);opacity:0;transform:scale(.4)}
+.rc.ready{border-color:color-mix(in srgb,var(--coral) 45%,transparent);background:radial-gradient(130% 100% at 100% 0%,var(--rc-glow),transparent 60%),color-mix(in srgb,var(--coral) 9%,var(--rc-bg))}
+.rc.ready .rc-pr{stroke-dashoffset:0}
+.rc.ready .rc-ok{opacity:1;transform:none;transition:opacity .25s,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.rc.final .rc-t{color:var(--coral-text)}
+.rc-ctl{display:flex;flex-wrap:wrap;gap:8px}
+.cap-b{flex:1;min-width:0;height:44px;padding:0 12px;border-radius:22px;background:var(--soft);color:var(--text);font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-variant-numeric:tabular-nums;border:1px solid var(--line);transition:transform .15s,background-color .2s}
+.cap-b span{font-size:13px}
+.cap-b:active{transform:scale(.95)}
+.cap-b.solid{background:var(--text);color:var(--bg);border-color:transparent}
+.rc.ready .cap-b.solid{background:var(--coral);color:#fff}
+.cap-b.wide{flex-basis:100%;background:var(--coral-soft);color:var(--coral-text);border-color:transparent}
+.cap-b:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.rc-delta{position:absolute;left:4px;top:-6px;font-size:13px;font-weight:800;color:var(--coral-text);pointer-events:none;animation:rcDelta .9s ease-out forwards}
+.seg-sm{min-width:150px}.seg-sm button{height:32px;padding:0 8px}
+#rmini{position:fixed;z-index:49;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));width:calc(100% - 40px);max-width:440px;transform:translateX(-50%) translateY(12px) scale(.96);opacity:0;pointer-events:none;transition:opacity .22s,transform .35s cubic-bezier(.34,1.4,.64,1)}
+#rmini.show{opacity:1;transform:translateX(-50%);pointer-events:auto}
+.rm-b{width:100%;height:54px;display:flex;align-items:center;gap:10px;padding:0 16px 0 12px;border-radius:27px;background:var(--nav);border:1px solid var(--nav-line,var(--line));-webkit-backdrop-filter:blur(24px) saturate(1.7);backdrop-filter:blur(24px) saturate(1.7);box-shadow:inset 0 1px 0 var(--nav-hi),var(--nav-shadow);color:var(--text);text-align:left}
+.rm-ring{width:30px;height:30px;flex-shrink:0;transform:rotate(-90deg)}
+.rm-ring .rc-tr,.rm-ring .rc-pr{stroke-width:3.4}
+.rm-b b{font-size:19px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rm-x{flex:1;min-width:0;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm-b>.ico{color:var(--muted)}
+.rm-b.paused .rc-pr{stroke:var(--muted2)}
+.rm-b.ready{background:var(--coral);border-color:transparent;color:#fff}
+.rm-b.ready .rm-x,.rm-b.ready>.ico{color:rgba(255,255,255,.85)}
+.rm-b.ready .rc-tr{stroke:rgba(255,255,255,.3)}.rm-b.ready .rc-pr{stroke:#fff;stroke-dashoffset:0}
+.rm-b.final b{color:var(--coral-text)}
+#rs-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes rcIn{0%{opacity:0;transform:translateY(14px) scale(.94)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes rcBump{0%{transform:scale(1)}35%{transform:scale(1.07)}100%{transform:scale(1)}}
+@keyframes rcPulse{0%,100%{box-shadow:inset 0 1px 0 var(--rc-hi),var(--rc-shadow),0 0 0 0 rgba(232,87,46,0)}50%{box-shadow:inset 0 1px 0 var(--rc-hi),var(--rc-shadow),0 0 0 6px rgba(232,87,46,.16)}}
+@keyframes rcRing{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes rcDelta{0%{opacity:0;transform:translateY(6px)}20%{opacity:1}100%{opacity:0;transform:translateY(-18px)}}
+@keyframes rcReady{0%{transform:scale(.97)}50%{transform:scale(1.015)}100%{transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .rc.enter{animation:rcIn .55s cubic-bezier(.22,1.3,.36,1) both}
+  .rc.bump .rc-t,.rm-b.bump b{animation:rcBump .45s cubic-bezier(.34,1.56,.64,1)}
+  .rc.bump .rc-pr,.rm-b.bump .rc-pr{transition:stroke-dashoffset .6s cubic-bezier(.34,1.4,.64,1)}
+  .rc.final{animation:rcPulse 1s ease-in-out infinite}
+  .rc.final .rc-pr,.rm-b.final .rc-pr{animation:rcRing 1s ease-in-out infinite}
+  .rc.ready{animation:rcReady .5s cubic-bezier(.34,1.56,.64,1)}
+}
+@media (prefers-reduced-motion:reduce){#rmini,.rc-pr,.cap-b,.rc-ok{transition:none!important}.rc-delta{display:none}}
+@media (prefers-reduced-transparency:reduce){.rc,.rm-b{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card)}.rm-b.ready{background:var(--coral)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.rc{background:var(--card)}.rm-b{background:var(--nav-solid)}}
 </style>
 </head>
 <body>
@@ -740,7 +807,7 @@ body.has-strip .screen{padding-bottom:172px}
   <section class="screen" id="t-progress"></section>
   <section class="screen" id="t-profile"></section>
 </main>
-<div id="astrip" aria-live="polite"></div>
+<div id="astrip" aria-live="polite"></div><div id="rmini"></div><div id="rs-live" role="status" aria-live="polite"></div>
 <div id="undo-t" role="status"></div>
 <nav class="nav" id="nav" aria-label="Main"></nav>
 <div class="ovl" id="o-session"></div>
@@ -1399,7 +1466,7 @@ function setField(k,si,ei,ti,f,v){const e=gx(k,si,ei);if(!e||!e.sets[ti])return;
 function usePrev(k,si,ei,ti){const e=gx(k,si,ei),pv=prevSets(e.n,k);if(!pv||!pv.sets[ti])return;fieldsFor(e.mode).forEach(f=>fPut(e.sets[ti],f,fGet(pv.sets[ti],f)));save();upd()}
 function isLastOpen(r){return!r.sections.some(s=>s.exs.some(e=>(e.sets||[]).some(z=>!z.done)))}
 function toggleSet(k,si,ei,ti){const r=ST.workoutLog[k],e=gx(k,si,ei),s=e.sets[ti];if(!s.done){const pv=prevSets(e.n,k),p=pv&&pv.sets[ti];fieldsFor(e.mode).forEach(f=>{if(fGet(s,f)===''&&p&&fGet(p,f)!=='')fPut(s,f,fGet(p,f))});const m=e.mode||'weight';if((m==='weight'||m==='bw'||m==='assist')&&s.r==null){toast('Enter your reps first');return}if(m==='time'&&s.sec==null){toast('Enter the duration first');return}if(m==='dist'&&s.dist==null&&s.sec==null){toast('Enter distance or time first');return}
-  s.done=true;s.at=Date.now();UNDO={k,si,ei,ti,n:e.n};JUST={k,si,ei,ti,t:Date.now()};if(!r.started)r.started=true;if(!r.startedAt&&k===todayS()){r.startedAt=new Date().toISOString();if(!r.timeIn)r.timeIn=nowHM()}if(ST.settings.autoRest!==false&&SESS===k&&!isLastOpen(r)&&!(e.group&&nextInGroup(r,si,ei)))restStart(e.rest||ST.settings.rest||90)}else{s.done=false;s.at=null}save();upd();if(s.done)undoToast(ti)}
+  s.done=true;s.at=Date.now();UNDO={k,si,ei,ti,n:e.n};JUST={k,si,ei,ti,t:Date.now()};if(!r.started)r.started=true;if(!r.startedAt&&k===todayS()){r.startedAt=new Date().toISOString();if(!r.timeIn)r.timeIn=nowHM()}if(ST.settings.autoRest!==false&&SESS===k&&!isLastOpen(r)&&!(e.group&&nextInGroup(r,si,ei)))restStart(exRestFor(e))}else{s.done=false;s.at=null}save();upd();if(s.done)undoToast(ti)}
 function nextInGroup(r,si,ei){const a=r.sections[si].exs,e=a[ei];const nx=a[ei+1];return!!(nx&&nx.group&&nx.group===e.group&&(nx.sets||[]).some(z=>!z.done))}
 function addSet(k,si,ei){const e=gx(k,si,ei);const last=e.sets[e.sets.length-1];const s=blankSet(e,last?last.t:'work');if(last){s.w=last.w;s.r=last.r;s.sec=last.sec;s.dist=last.dist;s.tr=last.tr;s.tsec=last.tsec;s.tdist=last.tdist}e.sets.push(s);save();upd()}
 function setMenu(k,si,ei,ti){const e=gx(k,si,ei),s=e.sets[ti];const ch=(arr,cur,fn)=>`<div class="chipset">${arr.map(([v,l])=>`<button class="chip ${String(cur)===String(v)?'on':''}" onclick="${fn}(${JSON.stringify(v)===undefined?'null':H(JSON.stringify(v))})">${l}</button>`).join('')}</div>`;SM={k,si,ei,ti};
@@ -1420,18 +1487,11 @@ function exMenu(k,si,ei){XM={k,si,ei};const e=gx(k,si,ei),a=ST.workoutLog[k].sec
 <button class="btn btn-d btn-w" style="margin-top:16px" onclick="xmRemove()">${ic('trash',17)}Remove from this workout</button>`)}
 function xmMove(d){const a=ST.workoutLog[XM.k].sections[XM.si].exs,j=XM.ei+d;if(j<0||j>=a.length)return;const t=a[XM.ei];a[XM.ei]=a[j];a[j]=t;XM.ei=j;save();upd();exMenu(XM.k,XM.si,XM.ei)}
 function xmMode(m){const e=gx(XM.k,XM.si,XM.ei);if(e.mode===m)return;if(e.sets.some(s=>s.done)&&!confirm('Change tracking type? Completed sets keep their numbers, but fields that don’t apply will be hidden.'))return;e.mode=m;save();upd();exMenu(XM.k,XM.si,XM.ei)}
-function xmRest(v){const e=gx(XM.k,XM.si,XM.ei);e.rest=v||null;save();exMenu(XM.k,XM.si,XM.ei)}
 function xmGroup(g){gx(XM.k,XM.si,XM.ei).group=g||null;save();upd();exMenu(XM.k,XM.si,XM.ei)}
 function xmRemove(){const a=ST.workoutLog[XM.k].sections[XM.si].exs,e=a[XM.ei];if(anyLogged(e)&&!confirm('Remove '+e.n+'? Its logged sets will be deleted.'))return;a.splice(XM.ei,1);save();closeSheet();upd()}
 
 /* ---------- rest timer (survives closing the app) ---------- */
-function restStart(sec){ST.timer={end:Date.now()+sec*1000,dur:sec,paused:false,left:sec,fired:false};save();renderTimer()}
-function restLeft(){const T=ST.timer;if(!T)return 0;return T.paused?T.left:Math.max(0,Math.ceil((T.end-Date.now())/1000))}
-function restAdj(d){const T=ST.timer;if(!T)return;if(T.paused)T.left=Math.max(0,T.left+d);else T.end=Math.max(Date.now(),T.end+d*1000);T.dur=Math.max(1,T.dur+d);T.fired=false;save();renderTimer()}
-function restToggle(){const T=ST.timer;if(!T)return;if(T.paused){T.end=Date.now()+T.left*1000;T.paused=false}else{T.left=restLeft();T.paused=true}save();renderTimer()}
-function restSkip(){ST.timer=null;save();renderTimer()}
-function renderTimer(){const el=$('rt');if(el)el.innerHTML=timerHTML()}
-setInterval(()=>{const T=ST.timer;if(T){const l=restLeft();const t=$('rt-t');if(t&&!(l===0&&!T.paused))t.textContent=fmtSec(l).replace(/^(\d+)s$/,'0:$1').replace(/^0:(\d)$/,'0:0$1');if(l===0&&!T.paused&&!T.fired){T.fired=true;save();renderTimer();try{navigator.vibrate&&navigator.vibrate([180,90,180])}catch(e){}toast('Rest over. Time for your next set.')}}if(SESS&&ST.workoutLog[SESS]){const e=$('sess-el-t');if(e)e.textContent=fmtClock(elapsedSec(ST.workoutLog[SESS],SESS))}},500);
+setInterval(()=>{if(SESS&&ST.workoutLog[SESS]){const e=$('sess-el-t');if(e)e.textContent=fmtClock(elapsedSec(ST.workoutLog[SESS],SESS))}},500);
 
 /* ---------- active workout screen ---------- */
 function startSession(k){const r=ensureRec(k);if(r.type==='rest'&&!totalEx(r)){toast('Rest day. Nothing to log.');return}r.sections.forEach(s=>s.exs.forEach(e=>{if(!e.id)e.id=uid('e');if(!e.mode)e.mode=defMode(e.n,e.s);if(!Array.isArray(e.sets))e.sets=[];if(!e.sets.length&&!e.legacy)e.sets=planSets(e)}));if(!r.started&&!r.completed){r.started=true;if(k===todayS()&&!r.startedAt){r.startedAt=new Date().toISOString();if(!r.timeIn)r.timeIn=nowHM()}}if(!r.completed)ST.openSess=k;save();SESS=k;closeSheet();ovShow('o-session',oSession)}
@@ -1612,7 +1672,7 @@ function rProfile0(){const p=ST.profile,se=ST.settings;
   h+=`<div class="sgroup">Appearance</div><div class="seg">${[['system','System'],['light','Light'],['dark','Dark']].map(([v,l])=>`<button class="${se.theme===v?'on':''}" onclick="ST.settings.theme='${v}';save();applyTheme();rProfile()">${l}</button>`).join('')}</div>`;
   h+=`<div class="sgroup">Units</div>${unitRow('Weight','unit',[['kg','kg'],['lb','lb']],unit())}${unitRow('Distance','dist',[['km','km'],['mi','mi']],dunit())}${unitRow('Body','body',[['cm','cm'],['in','in']],bunit())}<div class="small" style="margin:8px 4px 0">Each unit is separate. Switching only changes how numbers are shown; what you logged is stored precisely and converts both ways.</div>`;
   const plans=allProgs();
-  h+=`<div class="sgroup">Training</div><div class="set"><div class="set-r"><span class="set-l">Weekly target<div class="small" style="font-weight:500">Workouts per week</div></span><div class="stepper"><button onclick="setTarget(-1)" aria-label="Lower target">${ic('down',18)}</button><b>${se.weeklyTarget}</b><button onclick="setTarget(1)" aria-label="Raise target">${ic('up',18)}</button></div></div><div class="set-r"><span class="set-l">Default rest<div class="small" style="font-weight:500">Starts after each completed set</div></span><div class="stepper"><button onclick="setRestDur(-15)" aria-label="Shorter rest">${ic('down',18)}</button><b style="min-width:44px">${fmtSec(se.rest||90)}</b><button onclick="setRestDur(15)" aria-label="Longer rest">${ic('up',18)}</button></div></div><div class="set-r"><span class="set-l">Start rest timer automatically</span>${tg(se.autoRest!==false,"ST.settings.autoRest=v;save()",'Start rest timer automatically')}</div><label class="set-r" style="flex-wrap:wrap"><span class="set-l">Training goal</span><select class="inp" style="width:auto;max-width:56%;height:40px;font-size:14px" onchange="ST.settings.goal=this.value;save()">${[['','Not set'],['strength','Get stronger'],['muscle','Build muscle'],['endurance','Improve endurance'],['mobility','Move better'],['consistency','Train consistently']].map(([v,l])=>`<option value="${v}" ${se.goal===v?'selected':''}>${l}</option>`).join('')}</select></label><div class="set-r" style="display:block"><span class="set-l">Preferred training days</span><div class="wk7" style="margin-top:10px">${DL.map((l,i)=>`<button class="${(se.prefDays||[]).indexOf(i)>=0?'on':''}" onclick="togglePref(${i})" aria-pressed="${(se.prefDays||[]).indexOf(i)>=0}">${l}</button>`).join('')}</div><div class="small" style="margin-top:6px">Used as the default days when you start a program.</div></div><label class="set-r" style="flex-wrap:wrap"><span class="set-l">Suggestions<div class="small" style="font-weight:500">Plan used for empty days</div></span><select class="inp" style="width:auto;max-width:56%;height:40px;font-size:14px" onchange="ST.activePlanId=this.value;save()">${plans.map(x=>`<option value="${x.id}" ${ST.activePlanId===x.id?'selected':''}>${H(x.name)}</option>`).join('')}</select></label></div>`;
+  h+=`<div class="sgroup">Training</div><div class="set"><div class="set-r"><span class="set-l">Weekly target<div class="small" style="font-weight:500">Workouts per week</div></span><div class="stepper"><button onclick="setTarget(-1)" aria-label="Lower target">${ic('down',18)}</button><b>${se.weeklyTarget}</b><button onclick="setTarget(1)" aria-label="Raise target">${ic('up',18)}</button></div></div><label class="set-r" style="flex-wrap:wrap"><span class="set-l">Training goal</span><select class="inp" style="width:auto;max-width:56%;height:40px;font-size:14px" onchange="ST.settings.goal=this.value;save()">${[['','Not set'],['strength','Get stronger'],['muscle','Build muscle'],['endurance','Improve endurance'],['mobility','Move better'],['consistency','Train consistently']].map(([v,l])=>`<option value="${v}" ${se.goal===v?'selected':''}>${l}</option>`).join('')}</select></label><div class="set-r" style="display:block"><span class="set-l">Preferred training days</span><div class="wk7" style="margin-top:10px">${DL.map((l,i)=>`<button class="${(se.prefDays||[]).indexOf(i)>=0?'on':''}" onclick="togglePref(${i})" aria-pressed="${(se.prefDays||[]).indexOf(i)>=0}">${l}</button>`).join('')}</div><div class="small" style="margin-top:6px">Used as the default days when you start a program.</div></div><label class="set-r" style="flex-wrap:wrap"><span class="set-l">Suggestions<div class="small" style="font-weight:500">Plan used for empty days</div></span><select class="inp" style="width:auto;max-width:56%;height:40px;font-size:14px" onchange="ST.activePlanId=this.value;save()">${plans.map(x=>`<option value="${x.id}" ${ST.activePlanId===x.id?'selected':''}>${H(x.name)}</option>`).join('')}</select></label></div>${restSetHTML()}`;
   const hr=ST.hr.slice().sort((a,b)=>(a.d+a.t)<(b.d+b.t)?1:-1);
   h+=`<div class="sgroup">Heart rate</div><div class="set">${hr.slice(0,5).map(x=>`<div class="set-r"><span class="stat-ic">${ic('heart',16)}</span><span class="set-l">${x.bpm} bpm<div class="small" style="font-weight:500">${H(x.kind)} · ${relDay(x.d)}${x.t?' · '+x.t:''}</div></span><button class="ob" style="color:var(--danger)" onclick="delHR(${ST.hr.indexOf(x)})" aria-label="Delete reading">${ic('trash',17)}</button></div>`).join('')}<button class="set-r" onclick="logHR()">${ic('plus',20)}<span class="set-l" style="color:var(--coral-text)">Log a reading</span></button></div><div class="small" style="margin:8px 4px 0">Entered by you. This version can't read heart-rate sensors or health apps.</div>`;
   h+=`<div class="sgroup">Coaching</div>`+coachSettings();
@@ -1811,15 +1871,12 @@ function placeInd(){const nv=$('nav'),ind=nv&&nv.querySelector('.nav-ind'),b=nv&
 window.addEventListener('resize',placeInd);
 let SHT=null;
 function openSheet(html){clearTimeout(SHT);const s=$('sheet');s.classList.remove('closing');$('sheet-p').innerHTML='<div class="grip"></div>'+html;s.classList.add('show');$('sheet-p').scrollTop=0}
-function closeSheet(){const s=$('sheet');if(!s.classList.contains('show'))return;s.classList.add('closing');clearTimeout(SHT);SHT=setTimeout(()=>{s.classList.remove('show','closing')},190)}
 /* rest timer with a draining bar */
-function timerHTML(){const T=ST.timer;if(!T)return'';const l=restLeft(),over=l===0&&!T.paused;const pct=Math.max(0,Math.min(100,l/(T.dur||1)*100));return `<div class="rt ${over?'over':''}" role="timer" aria-live="off"><div style="flex:1;min-width:0"><div class="rt-l">${over?'Rest over':T.paused?'Rest paused':'Rest'}</div><div class="rt-t" id="rt-t">${over?'Next set':fmtSec(l).replace(/^(\d+)s$/,'0:$1').replace(/^0:(\d)$/,'0:0$1')}</div><div class="rt-bar"><i id="rt-p" style="width:${pct}%"></i></div></div><button onclick="restAdj(-15)" aria-label="15 seconds less">−15</button><button onclick="restAdj(15)" aria-label="15 seconds more">+15</button><button onclick="restToggle()" aria-label="${T.paused?'Resume':'Pause'}">${T.paused?ic('play',16,'fill'):ic('pause',16)}</button><button onclick="restSkip()" aria-label="${over?'Dismiss':'Skip rest'}">${over?ic('x',16):'Skip'}</button></div>`}
-setInterval(()=>{const T=ST.timer,p=$('rt-p');if(T&&p)p.style.width=Math.max(0,Math.min(100,restLeft()/(T.dur||1)*100))+'%'},500);
 
 function ring(pct,size,stroke,fg,bg,fs){const r=(size-stroke)/2,c=2*Math.PI*r,off=pct==null?c:c*(1-Math.min(100,pct)/100);return `<div class="ring" style="width:${size}px;height:${size}px" role="img" aria-label="${pct==null?'No score yet':pct+' percent'}"><svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${bg}" stroke-width="${stroke}"/>${pct?`<circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${fg}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}" style="--c:${c.toFixed(2)}"/>`:''}</svg><div class="ring-v"${fs?` style="font-size:${fs}px"`:''}>${pct==null?'—':pct+'%'}</div></div>`}
 
 /* offline: cache app + images (only when served over http/https, e.g. GitHub Pages) */
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 
 
 /* =====================================================================
@@ -1994,8 +2051,6 @@ function setFeel(k,v){ST.feel[k]=v;save();const el=$('feel');if(el)el.outerHTML=
 
 /* ---------- active-workout strip above the nav ---------- */
 function stripKey(){if(ST.openSess&&ST.workoutLog[ST.openSess]&&!ST.workoutLog[ST.openSess].completed)return ST.openSess;const t=todayS(),r=ST.workoutLog[t];return r&&r.started&&!r.completed&&r.type!=='rest'&&sessStats(r).done>0?t:null}
-function stripRender(){const el=$('astrip');if(!el)return;const k=stripKey(),r=k&&ST.workoutLog[k];const show=!!(r&&!r.completed&&OV.indexOf('o-session')<0&&OV.indexOf('o-guided')<0&&TAB!=='home');el.classList.toggle('show',show);document.body.classList.toggle('has-strip',show);if(!show)return;const st=sessStats(r);
-  el.innerHTML=`<button class="as-b" onclick="startSession('${k}')" aria-label="Resume ${H(r.name)}"><span class="as-dot" aria-hidden="true"></span><span class="as-t"><b>${H(r.name)}</b><span id="as-el">${fmtClock(elapsedSec(r,k))}</span> · ${st.done}/${st.sets} sets</span><span class="as-r">Resume</span></button>`}
 setInterval(()=>{const k=stripKey(),r=k&&ST.workoutLog[k],e=$('as-el');if(r&&e)e.textContent=fmtClock(elapsedSec(r,k))},1000);
 function renderNav(){const nv=$('nav');if(!NAVB){nv.innerHTML='<span class="nav-ind" aria-hidden="true"></span>'+TABS.map(([t,i,l])=>`<button class="nav-b" data-t="${t}" onclick="go('${t}')" aria-label="${l}"><span class="nav-i">${ic(i,22)}</span>${l}</button>`).join('');NAVB=true}nv.querySelectorAll('.nav-b').forEach(b=>{const on=b.dataset.t===TAB;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});placeInd();stripRender()}
 function upd(){render(TAB);ovRefresh();stripRender()}
@@ -2019,7 +2074,7 @@ function oGuided(){const k=SESS,r=ST.workoutLog[k];if(!r||!GP)return otop("ovClo
   h+=`<div class="g-fields">${F.map(f=>`<label class="g-f"><span>${fLabel(f,m)}${e.uni&&f==='w'?' per side':''}</span><input class="inp" inputmode="decimal" value="${H(fGet(s,f))}" placeholder="${H(fTarget(s,f)||'—')}" onchange="gField('${f}',this.value)" ${s.done?'disabled':''}></label>`).join('')}</div>`;
   if(m==='time'&&!s.done){const sec=s.tsec||parseInt(String(e.s).match(/(\d+)\s*s/)?.[1]||'30',10);h+=GT?`<div class="g-cd" id="g-cd" role="timer">${fmtClock(Math.max(0,Math.ceil((GT.end-Date.now())/1000)))}</div><button class="btn btn-s btn-w" onclick="gStop();ovRefresh()">Stop timer</button>`:`<button class="btn btn-s btn-w" onclick="gStart(${sec})">${ic('clock',17)}Start ${fmtSec(sec)} timer</button>`}
   h+=`<button class="btn btn-p btn-w g-done" onclick="gDone()" ${s.done?'':''}>${s.done?ic('check',20)+'Done · next set':ic('check',20)+'Set done'}</button>`;
-  if(ST.timer){const l=restLeft(),T=ST.timer;h+=`<div class="g-rest"><div class="cap">Rest</div><div class="g-rest-t">${l?fmtClock(l):'Next set'}</div><div class="rt-bar"><i style="width:${Math.max(0,Math.min(100,l/(T.dur||1)*100))}%"></i></div><div class="row" style="margin-top:8px"><button class="btn btn-s btn-sm" onclick="restAdj(-15)">−15 s</button><button class="btn btn-s btn-sm" onclick="restAdj(15)">+15 s</button><button class="btn btn-s btn-sm" onclick="restToggle()">${T.paused?'Resume':'Pause'}</button><button class="btn btn-s btn-sm" onclick="restSkip()">Skip</button></div></div>`}
+  h+=`<div id="g-rt">${restCard('g')}</div>`;
   h+=`<div class="g-next">${ne?`<span class="cap">Up next</span><b>${H(ne.n)}</b><span class="small">Set ${nxt.ti+1} of ${ne.sets.length}</span>`:`<span class="cap">Up next</span><b>Last set</b><span class="small">Finish when you’re done</span>`}</div>`;
   h+=`</div><div class="ofoot g-foot"><button class="btn btn-s" onclick="gMove(-1)" aria-label="Previous set">${ic('back',18)}</button><button class="btn btn-s" onclick="gMove(1)">Skip set</button><button class="btn btn-o" style="flex:1" onclick="gStop();finishSession()">Finish</button></div>`;return h}
 function gField(f,v){const r=ST.workoutLog[SESS],s=r.sections[GP.si].exs[GP.ei].sets[GP.ti];fPut(s,f,v);save()}
@@ -2114,6 +2169,185 @@ function becomeLine(){const L=ST.workoutLog,ks=Object.keys(L).filter(k=>L[k].com
 const FIN_LINES=['You showed up. That’s how it’s built.','One more session in the bank.','Becoming happens on days like this.','Consistency beats intensity. Today counted.','Small steps, repeated, change everything.','Future you says thanks.'];
 function finishLine(k){const n=Object.keys(ST.workoutLog).filter(x=>ST.workoutLog[x].completed).length;return FIN_LINES[n%FIN_LINES.length]}
 function splash(){if(RM())return;try{if(sessionStorage.getItem('ginou-splash'))return;sessionStorage.setItem('ginou-splash','1')}catch(e){}const s=document.createElement('div');s.id='splash';s.setAttribute('aria-hidden','true');s.innerHTML='<span class="sp-mono"></span><span class="wm sp-wm"></span>';document.body.appendChild(s);setTimeout(()=>s.classList.add('out'),950);setTimeout(()=>s.remove(),1350)}
+
+
+/* ================= REST TIMER 2: one shared timer, rest card, floating pill, notifications ================= */
+/* ST.timer = {id,end,dur,paused,left,fired,k,si,ei,ti,readyAt}. The end timestamp is the source of truth,
+   so the countdown stays right after the app is hidden, frozen, refreshed or reopened. */
+I.bolt=I.bolt||'<path d="M13 3 5 13h6l-1 8 8-10h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>';
+const RS_DEF={restStep:15,restSound:true,restHaptic:true,restWake:false,restNotif:false};
+function rset(n){const v=ST.settings[n];return v===undefined?RS_DEF[n]:v}
+function restStep(){const s=+rset('restStep');return[10,15,30].indexOf(s)>=0?s:15}
+function exRestFor(e){if(e&&e.rest)return e.rest;const m=ST.exRest||{};const v=e&&m[String(e.n||'').toLowerCase()];return v||ST.settings.rest||90}
+let RC_N=0,RC_SEEN={},RC_PREV=null,RC_FINAL=false,RS_REV_SEEN=0;
+
+function restLeft(){const T=ST.timer;if(!T)return 0;if(T.paused)return Math.max(0,Math.round(T.left));return Math.max(0,Math.ceil((T.end-Date.now())/1000))}
+function restState(){const T=ST.timer;if(!T)return null;if(T.paused)return'paused';return restLeft()>0?'resting':'ready'}
+function restChange(){ST.restRev=(ST.restRev||0)+1;save();restSyncOut();restRenderAll()}
+
+function restStart(sec){const c=JUST&&JUST.t&&Date.now()-JUST.t<3000&&ST.workoutLog[JUST.k]?Object.assign({},JUST):{};
+  sec=Math.max(5,Math.min(900,Math.round(sec||90)));
+  if(c.k==null&&SESS&&ST.workoutLog[SESS]){let best=null;ST.workoutLog[SESS].sections.forEach((s,si)=>s.exs.forEach((e,ei)=>(e.sets||[]).forEach((x,ti)=>{if(x.done&&x.at&&(!best||x.at>best.at))best={at:x.at,k:SESS,si,ei,ti}})));if(best)Object.assign(c,best)}
+  ST.timer={id:'r'+Date.now().toString(36)+(++RC_N),end:Date.now()+sec*1000,dur:sec,paused:false,left:sec,fired:false,k:c.k||SESS||null,si:c.si,ei:c.ei,ti:c.ti};
+  RC_FINAL=false;restChange();wakeSync()}
+function restAdj(d){const T=ST.timer;if(!T)return;const now=Date.now();
+  if(T.paused){T.left=Math.max(0,restLeft()+d);if(d>0)T.dur=Math.max(T.dur,T.left)}
+  else if(restLeft()===0){if(d<=0)return;T.end=now+d*1000;T.dur=d;T.fired=false;T.readyAt=null}
+  else{T.end=Math.max(now,T.end+d*1000);T.dur=Math.max(restLeft(),T.dur+d,1)}
+  if(!T.paused&&restLeft()===0){T.fired=false}
+  RC_BUMP=d;restChange()}
+let RC_BUMP=0;
+function restToggle(){const T=ST.timer;if(!T)return;if(restState()==='ready')return;if(T.paused){T.end=Date.now()+T.left*1000;T.paused=false}else{T.left=restLeft();T.paused=true}restChange()}
+function restSkip(){ST.timer=null;RC_FINAL=false;restChange();notifClose();wakeSync()}
+function renderTimer(){restRenderAll()}
+
+/* what this rest is for: exercise, set count, what comes next */
+function restCtx(){const T=ST.timer;const r=T&&T.k&&ST.workoutLog[T.k];if(!r)return{ex:'Rest',set:'',next:''};
+  const e=r.sections[T.si]&&r.sections[T.si].exs[T.ei];const ex=e?e.n:'Rest';const set=e&&T.ti!=null?`Set ${T.ti+1} of ${e.sets.length} done`:'';
+  const L=gSets(r);const i=L.findIndex(p=>p.si===T.si&&p.ei===T.ei&&p.ti===T.ti);const open=p=>!r.sections[p.si].exs[p.ei].sets[p.ti].done;
+  const nx=L.slice(i+1).find(open)||L.find(open);let next='Last set done. Finish when you’re ready.';
+  if(nx){const ne=r.sections[nx.si].exs[nx.ei];next=nx.si===T.si&&nx.ei===T.ei?`Next: set ${nx.ti+1} of ${ne.sets.length}`:`Next: ${ne.n} · set ${nx.ti+1} of ${ne.sets.length}`}
+  return{ex,set,next}}
+
+const RING=2*Math.PI*44;
+function restPct(){const T=ST.timer;if(!T)return 0;return Math.max(0,Math.min(1,restLeft()/(T.dur||1)))}
+function restDigits(l){return fmtClock(l)}
+
+/* the full rest card. where: 's' session footer, 'g' guided mode, 'sh' expanded sheet */
+function restCard(where){const T=ST.timer;if(!T)return'';const st=restState(),l=restLeft(),c=restCtx(),step=restStep();
+  const key=T.id+where,enter=!RC_SEEN[key];RC_SEEN[key]=1;const fin=st==='resting'&&l<=5;
+  const lab={resting:'Resting',paused:'Paused',ready:'Ready'}[st];
+  return `<div class="rc ${st} ${fin?'final':''} ${enter&&!RM()?'enter':''}" data-rc="${where}" role="timer" aria-label="Rest timer">
+  <div class="rc-top"><span class="rc-st" data-rs="st"><i class="rc-dot"></i>${lab}</span>${c.ex!=='Rest'?`<span class="rc-ex">${H(c.ex)}</span>`:''}</div>
+  <div class="rc-mid"><div class="rc-txt"><div class="rc-t${st==='ready'?' rdy':''}" data-rs="t" aria-live="off">${st==='ready'?'Ready for your next set':restDigits(l)}</div>
+  <div class="rc-sub" data-rs="sub">${st==='ready'?'Take a breath, then go.':H(c.set)}</div><div class="rc-nx">${H(c.next)}</div></div>
+  <svg class="rc-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="rc-tr"/><circle cx="50" cy="50" r="44" class="rc-pr" data-rs="ring" stroke-dasharray="${RING.toFixed(1)}" stroke-dashoffset="${(RING*(1-restPct())).toFixed(1)}"/></svg>
+  <span class="rc-ok" aria-hidden="true">${ic('check',30)}</span></div>
+  <div class="rc-ctl">${st==='ready'
+   ?`<button class="cap-b" onclick="restAdj(${step})" aria-label="Add ${step} seconds">+${step} s</button><button class="cap-b solid" onclick="restSkip()">Dismiss</button>`
+   :`<button class="cap-b" onclick="restAdj(-${step})" aria-label="${step} seconds less">−${step}</button><button class="cap-b" onclick="restAdj(${step})" aria-label="${step} seconds more">+${step}</button><button class="cap-b" onclick="restToggle()" aria-label="${T.paused?'Resume':'Pause'}">${T.paused?ic('play',16,'fill'):ic('pause',16)}<span>${T.paused?'Resume':'Pause'}</span></button><button class="cap-b solid" onclick="restSkip()" aria-label="Skip rest">Skip</button>`}
+  ${where==='sh'&&T.k&&ST.workoutLog[T.k]?`<button class="cap-b wide" onclick="closeSheet();startSession('${T.k}')">${ic('dumbbell',16)}Open workout</button>`:''}</div></div>`}
+
+/* compact floating pill above the tab bar */
+function restSheetOpen(){const s=$('sheet');return!!(s&&s.classList.contains('show')&&!s.classList.contains('closing')&&document.querySelector('[data-rsheet]'))}
+function restMiniShow(){return!!(ST.timer&&OV.indexOf('o-session')<0&&OV.indexOf('o-guided')<0&&!restSheetOpen())}
+function restMini(){const el=$('rmini');if(!el)return;const show=restMiniShow();el.classList.toggle('show',show);if(!show){el.innerHTML='';return}
+  const st=restState(),l=restLeft(),c=restCtx(),P=2*Math.PI*9;
+  el.innerHTML=`<button class="rm-b ${st} ${st==='resting'&&l<=5?'final':''}" onclick="restOpen()" aria-label="Rest timer: ${st==='ready'?'ready for your next set':fmtClock(l)+' left'}, ${H(c.ex)}. Open controls"><svg class="rm-ring" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" class="rc-tr"/><circle cx="12" cy="12" r="9" class="rc-pr" data-rs="ring" data-c="${P.toFixed(2)}" stroke-dasharray="${P.toFixed(2)}" stroke-dashoffset="${(P*(1-restPct())).toFixed(2)}"/></svg><b data-rs="t">${st==='ready'?'Ready':restDigits(l)}</b><span class="rm-x">${st==='paused'?'Paused · ':''}${c.ex!=='Rest'?H(c.ex):(st==='ready'?'Next set':'Rest')}</span>${ic('up',16)}</button>`}
+function restOpen(){openSheet(`<div data-rsheet>${restCard('sh')}</div>`);stripRender()}
+
+function restRenderAll(){const s=$('rt');if(s)s.innerHTML=restCard('s');const g=$('g-rt');if(g)g.innerHTML=restCard('g');
+  const sh=document.querySelector('[data-rsheet]');if(sh){if(ST.timer)sh.innerHTML=restCard('sh');else closeSheet()}
+  if(RC_BUMP){const b=RC_BUMP;RC_BUMP=0;if(!RM())document.querySelectorAll('.rc,.rm-b').forEach(c=>{c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');const f=c.querySelector('.rc-txt');if(f){const t=document.createElement('span');t.className='rc-delta';t.textContent=(b>0?'+':'−')+Math.abs(b)+' s';f.appendChild(t);setTimeout(()=>t.remove(),900)}})}
+  stripRender()}
+function timerHTML(){return restCard('s')}
+
+/* one tick for every place the timer shows */
+function restTick(){const T=ST.timer;if(!T){if(RC_PREV){RC_PREV=null;restRenderAll()}return}
+  const st=restState(),l=restLeft();
+  if(st==='ready'&&!T.fired){T.fired=true;T.readyAt=Date.now();save();restSyncOut();restDone();RC_PREV=st;restRenderAll();return}
+  if(st==='ready'&&T.readyAt&&Date.now()-T.readyAt>180000){ST.timer=null;restChange();return} /* a stale “ready” clears itself */
+  const fin=st==='resting'&&l<=5;if(st!==RC_PREV||fin!==RC_FINAL){RC_PREV=st;RC_FINAL=fin;restRenderAll();return}
+  const off=1-restPct(),txt=st==='ready'?null:restDigits(l);
+  document.querySelectorAll('[data-rs="t"]').forEach(e=>{const v=e.closest('.rm-b')&&st==='ready'?'Ready':txt;if(v!=null&&e.textContent!==v)e.textContent=v});
+  document.querySelectorAll('[data-rs="ring"]').forEach(e=>{const C=+(e.dataset.c||RING);e.setAttribute('stroke-dashoffset',(C*off).toFixed(2))})}
+setInterval(restTick,250);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){notifShow()}else{notifClose();restPull().then(()=>{restTick();restRenderAll()});wakeSync()}});
+window.addEventListener('pageshow',()=>{restPull().then(restTick)});
+/* other tabs or windows of Ginou share the same timer */
+window.addEventListener('storage',ev=>{if(ev.key!==KEY||!ev.newValue)return;try{const o=JSON.parse(ev.newValue);if((o.restRev||0)>(ST.restRev||0)){ST.timer=o.timer||null;ST.restRev=o.restRev;restRenderAll()}}catch(e){}});
+
+/* finish: sound, vibration, notification when hidden */
+let ACX=null;
+function audioUnlock(){if(!rset('restSound'))return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!ACX)ACX=new A();if(ACX.state==='suspended')ACX.resume()}catch(e){}}
+document.addEventListener('pointerdown',audioUnlock,{passive:true});
+function chime(){try{if(!ACX)return;const t=ACX.currentTime;[[784,0],[1175,.14]].forEach(([f,d])=>{const o=ACX.createOscillator(),g=ACX.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.22,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.55);o.connect(g).connect(ACX.destination);o.start(t+d);o.stop(t+d+.6)})}catch(e){}}
+function restDone(){if(rset('restSound'))chime();if(rset('restHaptic'))try{navigator.vibrate&&navigator.vibrate([160,80,160])}catch(e){}
+  if(document.hidden)notifShow(true);else{const a=$('rs-live');if(a)a.textContent='Rest over. Ready for your next set.'}}
+
+/* keep the screen on during a workout (where the browser allows it) */
+let WL=null;
+async function wakeSync(){const want=rset('restWake')&&!document.hidden&&(ST.timer||OV.indexOf('o-session')>=0||OV.indexOf('o-guided')>=0);
+  try{if(want&&!WL&&navigator.wakeLock){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null})}else if(!want&&WL){await WL.release();WL=null}}catch(e){WL=null}}
+
+/* ---- notifications: shared state lives in Cache Storage so the service worker can change it ---- */
+const RS_CACHE='gn-rest-state';
+function notifOK(){return'Notification' in window&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)}
+function restSyncOut(){natPush();if(!('caches' in window)||NAT)return;const T=ST.timer,c=T?restCtx():null;
+  const s={rev:ST.restRev||0,timer:T,step:restStep(),title:c?(c.ex==='Rest'?'Resting':'Resting · '+c.ex):'',sub:c?[c.set,c.next.replace(/^Next: /,'Next: ')].filter(Boolean).join(' · '):''};
+  caches.open(RS_CACHE).then(cc=>cc.put('state',new Response(JSON.stringify(s),{headers:{'Content-Type':'application/json'}}))).catch(()=>{})}
+async function restPull(){if(!('caches' in window))return;try{const cc=await caches.open(RS_CACHE);const r=await cc.match('state');if(!r)return;const s=await r.json();
+  if(s.from==='sw'&&(s.rev||0)>(ST.restRev||0)){ST.timer=s.timer||null;ST.restRev=s.rev;if(ST.timer){const T=ST.timer;if(!T.paused&&T.end>Date.now())T.fired=false}save();restRenderAll()}}catch(e){}}
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',ev=>{if(ev.data&&ev.data.type==='rest-sync')restPull()});
+async function notifShow(done){const T=ST.timer;if(NAT||!T||!rset('restNotif')||!notifOK()||Notification.permission!=='granted')return;
+  try{const reg=await navigator.serviceWorker.ready;const c=restCtx(),st=restState();const at=new Date(T.paused?Date.now()+T.left*1000:T.end).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});const step=restStep();
+    if(done||st==='ready'){await reg.showNotification('Ready for your next set',{tag:'ginou-rest',renotify:true,body:c.next.replace(/^Next: /,'Up next: '),icon:'icons/icon-192.png',badge:'assets/brand/mono.png',data:{rest:1}});return}
+    await reg.showNotification(st==='paused'?'Rest paused · '+c.ex:'Resting · '+c.ex,{tag:'ginou-rest',renotify:false,silent:true,body:(st==='paused'?`${fmtClock(T.left)} left · paused`:`Ready at ${at}`)+(c.set?' · '+c.set:''),timestamp:T.paused?Date.now():T.end,icon:'icons/icon-192.png',badge:'assets/brand/mono.png',data:{rest:1},actions:st==='paused'?[{action:'skip',title:'Skip'}]:[{action:'add',title:'+'+step+' s'},{action:'skip',title:'Skip'}]});
+    if(st==='resting'){clearTimeout(notifShow._t);notifShow._t=setTimeout(()=>{if(document.hidden&&ST.timer&&restLeft()===0)restTick()},restLeft()*1000+300)}}catch(e){}}
+async function notifClose(){clearTimeout(notifShow._t);if(!notifOK())return;try{const reg=await navigator.serviceWorker.getRegistration();if(!reg)return;(await reg.getNotifications({tag:'ginou-rest'})).forEach(n=>n.close())}catch(e){}}
+function notifStatus(){if(!notifOK())return/iPhone|iPad/.test(navigator.userAgent)?'On iPhone, add Ginou to your Home Screen first.':'This browser doesn’t support notifications.';const p=Notification.permission;return p==='denied'?'Blocked. Allow notifications for Ginou in your browser settings.':p==='granted'?'Shows the time your rest ends, with +'+restStep()+' s and Skip on Android. Alerts can arrive late while the phone is locked.':'Asks for permission when you turn it on.'}
+async function notifToggle(v){if(!v){ST.settings.restNotif=false;save();notifClose();return}
+  if(!notifOK()){ST.settings.restNotif=false;save();toast(notifStatus());return}
+  let p=Notification.permission;if(p==='default'){try{p=await Notification.requestPermission()}catch(e){p='denied'}}
+  ST.settings.restNotif=p==='granted';save();if(p!=='granted')toast('Notifications are blocked. Allow them in your browser settings.');else toast('Rest notifications on');if(TAB==='profile')setTimeout(rProfile,560)}
+
+/* ---- per-exercise rest that carries over to future workouts ---- */
+function xmRest(v){const e=gx(XM.k,XM.si,XM.ei);e.rest=v||null;ST.exRest=ST.exRest||{};const n=e.n.toLowerCase();if(v)ST.exRest[n]=v;else delete ST.exRest[n];save();exMenu(XM.k,XM.si,XM.ei)}
+function exRestClear(n){if(ST.exRest)delete ST.exRest[n];save();rProfile()}
+
+/* ---- settings ---- */
+function restSetHTML(){const se=ST.settings,step=restStep(),vib='vibrate' in navigator,wl='wakeLock' in navigator,ex=ST.exRest||{},ek=Object.keys(ex).sort();
+  const row=(l,s,ctl)=>`<div class="set-r"><span class="set-l">${l}${s?`<div class="small" style="font-weight:500">${s}</div>`:''}</span>${ctl}</div>`;
+  return `<div class="sgroup">Rest timer</div><div class="set">
+  ${row('Default rest','Starts after each completed set',`<div class="stepper"><button onclick="setRestDur(-15)" aria-label="Shorter rest">${ic('down',18)}</button><b style="min-width:44px">${fmtSec(se.rest||90)}</b><button onclick="setRestDur(15)" aria-label="Longer rest">${ic('up',18)}</button></div>`)}
+  ${row('Adjust by','For the − and + buttons',`<div class="seg seg-sm" role="group" aria-label="Adjust by">${[10,15,30].map(v=>`<button class="${step===v?'on':''}" aria-pressed="${step===v}" onclick="ST.settings.restStep=${v};save();rProfile()">${v} s</button>`).join('')}</div>`)}
+  ${row('Start automatically','',tg(se.autoRest!==false,"ST.settings.autoRest=v;save()",'Start rest timer automatically'))}
+  ${row('Sound when rest ends','A short chime',tg(rset('restSound'),"ST.settings.restSound=v;save();if(v){audioUnlock();setTimeout(chime,60)}",'Sound when rest ends'))}
+  ${row('Vibration',vib?'':'Not available on this device (iPhone doesn’t allow it for web apps)',vib?tg(rset('restHaptic'),"ST.settings.restHaptic=v;save()",'Vibration'):'<span class="small">—</span>')}
+  ${row('Keep screen on',wl?'During workouts and rest, so the timer stays visible':'Not supported on this device',wl?tg(rset('restWake'),"ST.settings.restWake=v;save();wakeSync()",'Keep screen on during workouts'):'<span class="small">—</span>')}
+  ${NAT?natRow(row):''}${NAT?'':row('Rest notifications',notifStatus(),notifOK()?tg(rset('restNotif')&&Notification.permission==='granted',"notifToggle(v)",'Rest notifications'):'<span class="small">—</span>')}
+  <div class="set-r" style="display:block"><span class="set-l">Rest per exercise</span><div class="small" style="margin-top:4px">Set it from an exercise’s menu during a workout. It’s used every time you do that exercise.</div>${ek.length?`<div class="chipset" style="margin-top:10px">${ek.map(n=>`<button class="chip on" onclick="exRestClear(${J(n)})" aria-label="Remove custom rest for ${H(n)}">${H(n.replace(/\b\w/g,c=>c.toUpperCase()))} · ${fmtSec(ex[n])} ${ic('x',12)}</button>`).join('')}</div>`:''}</div>
+  </div>`}
+
+function closeSheet(){const s=$('sheet');if(!s.classList.contains('show'))return;s.classList.add('closing');clearTimeout(SHT);SHT=setTimeout(()=>{s.classList.remove('show','closing');restMini();stripRender()},190);setTimeout(()=>{restMini();stripRender()},0)}
+function stripRender(){restMini();const el=$('astrip');if(!el)return;const k=stripKey(),r=k&&ST.workoutLog[k];const mini=restMiniShow();const show=!!(r&&!r.completed&&OV.indexOf('o-session')<0&&OV.indexOf('o-guided')<0&&TAB!=='home'&&!mini);el.classList.toggle('show',show);document.body.classList.toggle('has-strip',show||mini);if(!show)return;const st=sessStats(r);
+  el.innerHTML=`<button class="as-b" onclick="startSession('${k}')" aria-label="Resume ${H(r.name)}"><span class="as-dot" aria-hidden="true"></span><span class="as-t"><b>${H(r.name)}</b><span id="as-el">${fmtClock(elapsedSec(r,k))}</span> · ${st.done}/${st.sets} sets</span><span class="as-r">Resume</span></button>`}
+setInterval(wakeSync,2000);
+
+/* ================= NATIVE APP: Lock Screen timer (iPhone Live Activity, Android countdown notification) ================= */
+/* Only inside the Ginou app from the App Store / Play Store builds. On the website NAT is null and nothing here runs. */
+var NAT=(()=>{try{const C=window.Capacitor;if(C&&C.isNativePlatform&&C.isNativePlatform())return C.registerPlugin?C.registerPlugin('RestTimer'):(C.Plugins&&C.Plugins.RestTimer)||null}catch(e){}return null})();
+var NST=null,NAT_ASKED=false;
+function natPayload(){const T=ST.timer;if(!T||rset('restLock')===false)return null;const c=restCtx(),l=restLeft();
+  return{id:String(T.id),end:Math.round(T.paused?Date.now()+l*1000:T.end),dur:Math.max(1,Math.round(T.dur||1)),paused:!!T.paused,left:Math.round(l),rev:ST.restRev||0,step:restStep(),
+    exercise:c.ex,setText:c.set,nextText:c.next,sound:!!rset('restSound'),vibrate:!!rset('restHaptic'),fired:!!T.fired}}
+function natPush(){if(!NAT)return;const s=natPayload();
+  if(s&&!NAT_ASKED&&NST&&NST.notifications==='prompt'){NAT_ASKED=true;natAsk()}
+  try{NAT.update({state:s,rev:ST.restRev||0}).catch(()=>{})}catch(e){}}
+/* a change made on the Lock Screen while Ginou was in the background */
+function natApply(o){if(!o)return;const rev=+o.rev||0;if(rev<=(ST.restRev||0))return;ST.restRev=rev;const s=o.state;
+  if(!s){ST.timer=null}else{const old=ST.timer&&ST.timer.id===s.id?ST.timer:null;
+    ST.timer=Object.assign({},old||{id:s.id,k:SESS||ST.openSess||null},{end:+s.end,dur:+s.dur||1,paused:!!s.paused,left:+s.left||0,fired:!!s.fired&&!s.paused&&+s.end<=Date.now(),readyAt:old&&old.readyAt||null})}
+  save();restRenderAll();restTick()}
+async function natStatus(){if(!NAT)return null;try{NST=await NAT.status()}catch(e){NST=null}return NST}
+async function natAsk(){if(!NAT)return;try{NST=await NAT.requestPermission()}catch(e){}if(TAB==='profile')rProfile()}
+if(NAT){
+  try{NAT.addListener('restChanged',natApply)}catch(e){}
+  const pull=()=>{try{NAT.getState().then(natApply).catch(()=>{})}catch(e){}};
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){pull();natStatus().then(()=>{if(TAB==='profile')rProfile()})}});
+  natStatus().then(()=>{pull();if(ST.timer)natPush()});
+}
+function natRow(row){const s=NST||{};const ios=s.platform==='ios';const on=rset('restLock')!==false;let sub,btn='';
+  if(s.notifications==='denied'){sub='Notifications are off for Ginou, so the end-of-rest alert can’t reach you.';btn=`<button class="btn btn-s btn-sm" style="margin-top:8px" onclick="NAT.openSettings({what:'notifications'})">Open notification settings</button>`}
+  else if(ios&&s.liveActivitiesSupported&&!s.liveActivities){sub='Live Activities are off for Ginou. Turn them on to see the countdown on the Lock Screen.';btn=`<button class="btn btn-s btn-sm" style="margin-top:8px" onclick="NAT.openSettings({})">Open Settings</button>`}
+  else if(ios){sub=s.liveActivitiesSupported?`Countdown on the Lock Screen and Dynamic Island${s.buttons?', with −/+, pause and skip':''}. An alert when rest ends.`:'Your iOS version doesn’t support Live Activities. You still get an alert when rest ends.'}
+  else{sub='Countdown on the Lock Screen and in notifications, with −/+ and Skip. An alert when rest ends.'+(s.liveUpdatesSupported&&!s.liveUpdates?' Allow “Live notifications” to show it in the status bar and Now Bar.':'')}
+  let h=`<div class="set-r" style="display:block"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><span class="set-l">Lock Screen timer</span>${tg(on,"ST.settings.restLock=v;save();if(v)natAsk();natPush()",'Lock Screen timer')}</div><div class="small" style="margin-top:4px">${sub}</div>${btn}`;
+  if(!ios&&on){
+    if(s.liveUpdatesSupported&&!s.liveUpdates)h+=`<button class="btn btn-s btn-sm" style="margin-top:8px;margin-right:6px" onclick="NAT.openSettings({what:'liveUpdates'})">Allow live notifications</button>`;
+    if(s.exactAlarms===false)h+=`<div class="small" style="margin-top:10px">To get the alert exactly when rest ends, allow “Alarms &amp; reminders”.</div><button class="btn btn-s btn-sm" style="margin-top:6px" onclick="NAT.openSettings({what:'exact'})">Allow exact alerts</button>`;
+    if(s.batteryUnrestricted===false)h+=`<div class="small" style="margin-top:10px">If alerts arrive late, set Ginou’s battery use to <b>Unrestricted</b>.</div><button class="btn btn-s btn-sm" style="margin-top:6px" onclick="NAT.openSettings({what:'battery'})">Battery settings</button>`}
+  return h+'</div>'}
 
 /* ================= BOOT ================= */
 load();ST.exVideos=ST.exVideos||{};ST.settings=Object.assign({},SET_DEF,ST.settings);applyTheme();

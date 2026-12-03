@@ -1,0 +1,8 @@
+{
+  "appId": "com.ygorfagundes.ginou",
+  "appName": "Ginou",
+  "webDir": "www",
+  "backgroundColor": "#E8572E",
+  "ios": { "contentInset": "never", "backgroundColor": "#FFFFFF" },
+  "android": { "backgroundColor": "#FFFFFF" }
+}
