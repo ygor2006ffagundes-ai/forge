@@ -1,6 +1,5 @@
 // Runs on an Android emulator in GitHub Actions: drives the real Ginou app (WebView via Chrome DevTools)
 // and checks the system notification with adb. Each check prints PASS/FAIL.
-import { chromium } from 'playwright-core';
 import { execSync } from 'node:child_process';
 const PKG = 'com.ygorfagundes.ginou';
 const sh = c => execSync(c, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
@@ -11,16 +10,36 @@ const notif = () => { const d = sh('adb shell dumpsys notification --noredact');
 const until = async (fn, ms = 8000) => { const t = Date.now(); let v; while (Date.now() - t < ms) { v = fn(); if (v) return v; await sleep(400); } return v; };
 
 async function connect() {
-  for (let i = 0; i < 30; i++) {
-    const socks = sh('adb shell cat /proc/net/unix').match(/@?(webview_devtools_remote_\d+)/);
-    if (socks) { sh(`adb forward tcp:9222 localabstract:${socks[1]}`); break; }
-    await sleep(1000);
+  let sock = null;
+  for (let i = 0; i < 40 && !sock; i++) {
+    const m = sh('adb shell cat /proc/net/unix').match(/@?(webview_devtools_remote_\d+|chrome_devtools_remote)/);
+    if (m) sock = m[1]; else await sleep(1000);
   }
-  for (let i = 0; i < 20; i++) {
-    try { const b = await chromium.connectOverCDP('http://127.0.0.1:9222'); const ctx = b.contexts()[0]; const p = ctx.pages().find(x => /localhost/.test(x.url())) || ctx.pages()[0]; if (p) return { b, p }; } catch (e) {}
-    await sleep(1000);
+  console.log('devtools socket:', sock);
+  if (!sock) throw new Error('No WebView devtools socket (is web debugging on?)');
+  sh(`adb forward tcp:9222 localabstract:${sock}`);
+  let page = null;
+  for (let i = 0; i < 30 && !page; i++) {
+    try { const list = await (await fetch('http://127.0.0.1:9222/json/list')).json(); page = list.find(x => x.type === 'page' && x.webSocketDebuggerUrl); if (!page) console.log('targets:', JSON.stringify(list).slice(0, 300)); } catch (e) { console.log('json/list:', e.message); }
+    if (!page) await sleep(1000);
   }
-  throw new Error('Could not reach the Ginou WebView');
+  if (!page) throw new Error('Could not reach the Ginou WebView');
+  console.log('page:', page.url);
+  const ws = new WebSocket(page.webSocketDebuggerUrl);
+  await new Promise((res, rej) => { ws.onopen = res; ws.onerror = rej; });
+  let id = 0; const wait = new Map();
+  ws.onmessage = ev => { const m = JSON.parse(ev.data); if (m.id && wait.has(m.id)) { wait.get(m.id)(m); wait.delete(m.id); } };
+  const send = (method, params) => new Promise(r => { const i = ++id; wait.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
+  const p = {
+    async evaluate(fn, arg) {
+      const expr = `(${fn.toString()})(${arg === undefined ? '' : JSON.stringify(arg)})`;
+      const m = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true });
+      if (m.result && m.result.exceptionDetails) throw new Error('page error: ' + JSON.stringify(m.result.exceptionDetails).slice(0, 400));
+      return m.result && m.result.result ? m.result.result.value : undefined;
+    },
+    async waitForFunction(fn, _a, o) { const t = Date.now(); while (Date.now() - t < (o && o.timeout || 30000)) { try { if (await p.evaluate(fn)) return; } catch (e) {} await sleep(500); } throw new Error('timeout waiting for app'); }
+  };
+  return { b: { close: async () => ws.close() }, p };
 }
 
 sh(`adb shell pm grant ${PKG} android.permission.POST_NOTIFICATIONS`);
