@@ -69,7 +69,8 @@ const end0 = await p.evaluate(() => ST.timer.end);
 // tap +15 in the notification shade, like a person would
 sh('adb shell cmd statusbar expand-notifications'); await sleep(3000);
 let tapped = false;
-for (let i = 0; i < 3 && !tapped; i++) {
+for (let i = 0; i < 8 && !tapped; i++) {
+  if (i === 4) { sh('adb shell cmd statusbar collapse'); await sleep(1000); sh('adb shell cmd statusbar expand-notifications'); await sleep(3000); }
   let ui = '';
   for (const cmd of ['uiautomator dump --compressed /sdcard/ui.xml', 'uiautomator dump /sdcard/ui.xml']) {
     try { const out = sh(`adb shell ${cmd} 2>&1 || true`); ui = sh('adb shell cat /sdcard/ui.xml 2>/dev/null || true'); if (ui.includes('<node')) break; console.log('ui dump:', out.trim().slice(0, 200)); } catch (e) { console.log('ui dump failed:', String(e.stderr || e.message).slice(0, 200)); }
