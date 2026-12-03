@@ -74,7 +74,13 @@ for (let i = 0; i < 3 && !tapped; i++) {
   try { ui = sh('adb exec-out uiautomator dump /dev/tty'); } catch (e) { try { sh('adb shell uiautomator dump /sdcard/ui.xml'); ui = sh('adb shell cat /sdcard/ui.xml'); } catch (e2) { console.log('ui dump failed:', String(e2.stderr || e2.message).slice(0, 200)); } }
   const m = ui.match(/text="\+15"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/) || ui.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"[^>]*text="\+15"/);
   if (m) { const [x1, y1, x2, y2] = m.slice(1).map(Number); sh(`adb shell input tap ${(x1 + x2) >> 1} ${(y1 + y2) >> 1}`); tapped = true; }
-  else { await sleep(1200); }
+  else {
+    console.log('ui texts:', [...ui.matchAll(/text="([^"]+)"[^>]*bounds="([^"]+)"/g)].map(x => x[1] + ' ' + x[2]).join(' | ').slice(0, 1500));
+    // expand our notification (actions can be hidden while collapsed): swipe down on its title
+    const t = ui.match(/text="Resting · Chest press"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
+    if (t) { const [x1, y1, x2, y2] = t.slice(1).map(Number); sh(`adb shell input swipe ${(x1 + x2) >> 1} ${y1} ${(x1 + x2) >> 1} ${y2 + 400} 300`); }
+    await sleep(1500);
+  }
 }
 T('found the +15 button in the notification shade', tapped);
 await sleep(2000);
