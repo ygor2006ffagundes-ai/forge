@@ -74,8 +74,13 @@ public final class RestEngine {
     }
 
     public static void setFromApp(Context c, JSONObject s, int rev) {
+        JSONObject prev = RestStore.load(c);
+        boolean wasReady = prev != null && prev.optBoolean("fired");
+        boolean nowReady = s != null && !s.optBoolean("paused") && left(s) == 0;
         RestStore.setRev(c, Math.max(RestStore.rev(c), rev));
+        try { if (nowReady && s != null) s.put("fired", true); } catch (Exception ignored) {}
         RestStore.save(c, s);
-        RestNotifier.render(c, s, false);
+        // Ginou may notice the end a moment before the alarm does: alert here if nobody is looking at the app.
+        RestNotifier.render(c, s, nowReady && !wasReady && !RestTimerPlugin.isForeground());
     }
 }
