@@ -119,6 +119,8 @@ public enum RestEngine {
     /// The "rest over" alert works while the phone is locked: a local notification at the end time.
     static func scheduleEnd(_ s: RestState?) {
         let c = UNUserNotificationCenter.current()
+        // Rest already over: leave the scheduled/delivered alert alone (the app may notice the end a moment before iOS shows it).
+        if let s = s, !s.paused, s.end <= nowMs() + 500 { return }
         c.removePendingNotificationRequests(withIdentifiers: [endId])
         guard let s = s, !s.paused else { c.removeDeliveredNotifications(withIdentifiers: [endId]); return }
         let secs = (s.end - nowMs()) / 1000
