@@ -67,11 +67,14 @@ T('end-of-rest alarm scheduled', alarms.includes(PKG) && /REST_END/.test(alarms)
 
 const end0 = await p.evaluate(() => ST.timer.end);
 // tap +15 in the notification shade, like a person would
-sh('adb shell cmd statusbar expand-notifications'); await sleep(1500);
+sh('adb shell cmd statusbar expand-notifications'); await sleep(3000);
 let tapped = false;
 for (let i = 0; i < 3 && !tapped; i++) {
   let ui = '';
-  try { ui = sh('adb exec-out uiautomator dump /dev/tty'); } catch (e) { try { sh('adb shell uiautomator dump /sdcard/ui.xml'); ui = sh('adb shell cat /sdcard/ui.xml'); } catch (e2) { console.log('ui dump failed:', String(e2.stderr || e2.message).slice(0, 200)); } }
+  for (const cmd of ['uiautomator dump --compressed /sdcard/ui.xml', 'uiautomator dump /sdcard/ui.xml']) {
+    try { const out = sh(`adb shell ${cmd} 2>&1 || true`); ui = sh('adb shell cat /sdcard/ui.xml 2>/dev/null || true'); if (ui.includes('<node')) break; console.log('ui dump:', out.trim().slice(0, 200)); } catch (e) { console.log('ui dump failed:', String(e.stderr || e.message).slice(0, 200)); }
+    await sleep(1000);
+  }
   const m = ui.match(/text="\+15"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/) || ui.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"[^>]*text="\+15"/);
   if (m) { const [x1, y1, x2, y2] = m.slice(1).map(Number); sh(`adb shell input tap ${(x1 + x2) >> 1} ${(y1 + y2) >> 1}`); tapped = true; }
   else {
