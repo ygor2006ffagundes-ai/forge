@@ -57,10 +57,11 @@ T('plugin reports Android status', r && r.platform === 'android' && r.notificati
 await p.evaluate(() => { sessionStorage.setItem('ginou-splash', '1'); ST.setup = { done: true }; document.querySelectorAll('.wel,#wel').forEach(e => e.remove()); const t = todayS(); ST.workoutLog[t] = recFromDay(getProg('ppl'), 0); save(); startSession(t); const e = gx(t, 0, 0); e.sets[0].r = 8; e.sets[0].w = 40; toggleSet(t, 0, 0, 0); });
 let n = await until(() => { const x = notif(); return /Resting · Chest press/.test(x) ? x : ''; });
 T('Lock Screen notification: exercise, sets and next set', /Resting · Chest press/.test(n) && /Set 1 of 4 done/.test(n) && /Next: set 2 of 4/.test(n), n.slice(0, 600));
-T('notification counts down by itself (chronometer)', /android\.chronometerCountDown=true/.test(n) && /android\.showChronometer=true/.test(n));
+console.log('--- notification extras ---\n' + (n.match(/extras=\{[\s\S]*?\n\s*\}/) || [n.slice(0, 3000)])[0]);
+T('notification counts down by itself (chronometer)', /chronometerCountDown\W+(Boolean\W+)?true/i.test(n) && /showChronometer\W+(Boolean\W+)?true/i.test(n));
 T('notification is ongoing and public on the Lock Screen', /ONGOING_EVENT|flags=0x[0-9a-f]*2/.test(n) && /vis=PUBLIC/.test(n));
 T('buttons: −15, +15, Skip', /"−15"/.test(n) && /"\+15"/.test(n) && /"Skip"/.test(n), (n.match(/actions=\{[\s\S]{0,400}/) || [''])[0]);
-T('asks to be promoted to a Live Update (Android 16 status bar chip)', /requestPromotedOngoing=true/.test(n));
+T('asks to be promoted to a Live Update (Android 16 status bar chip)', /requestPromotedOngoing\W+(Boolean\W+)?true/i.test(n));
 const alarms = sh('adb shell dumpsys alarm');
 T('end-of-rest alarm scheduled', alarms.includes(PKG) && /REST_END/.test(alarms));
 
@@ -69,7 +70,8 @@ const end0 = await p.evaluate(() => ST.timer.end);
 sh('adb shell cmd statusbar expand-notifications'); await sleep(1500);
 let tapped = false;
 for (let i = 0; i < 3 && !tapped; i++) {
-  sh('adb shell uiautomator dump /sdcard/ui.xml'); const ui = sh('adb shell cat /sdcard/ui.xml');
+  let ui = '';
+  try { ui = sh('adb exec-out uiautomator dump /dev/tty'); } catch (e) { try { sh('adb shell uiautomator dump /sdcard/ui.xml'); ui = sh('adb shell cat /sdcard/ui.xml'); } catch (e2) { console.log('ui dump failed:', String(e2.stderr || e2.message).slice(0, 200)); } }
   const m = ui.match(/text="\+15"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/) || ui.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"[^>]*text="\+15"/);
   if (m) { const [x1, y1, x2, y2] = m.slice(1).map(Number); sh(`adb shell input tap ${(x1 + x2) >> 1} ${(y1 + y2) >> 1}`); tapped = true; }
   else { await sleep(1200); }
