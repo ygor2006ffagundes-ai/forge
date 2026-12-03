@@ -11,7 +11,7 @@ concurrency:
 jobs:
   prepare:
     name: Generate native projects
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     defaults: { run: { working-directory: app } }
     steps:
       - uses: actions/checkout@v4
