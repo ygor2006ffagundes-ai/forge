@@ -1,5 +1,5 @@
 /* Ginou offline cache. Bump VERSION when publishing a new build. */
-const VERSION='ginou-v2-2026-12-02';
+const VERSION='ginou-v3-2026-12-04';
 const PRECACHE=[
 "./",
 "index.html",
