@@ -42,11 +42,18 @@ function restPct(){const T=ST.timer;if(!T)return 0;return Math.max(0,Math.min(1,
 function restDigits(l){return fmtClock(l)}
 
 /* the full rest card. where: 's' session footer, 'g' guided mode, 'sh' expanded sheet */
-function restCard(where){const T=ST.timer;if(!T)return'';const st=restState(),l=restLeft(),c=restCtx(),step=restStep();
+function restCompact(){const T=ST.timer;const st=restState(),l=restLeft(),c=restCtx(),step=restStep(),P=2*Math.PI*15;const fin=st==='resting'&&l<=5;
+  const key=T.id+'sc',enter=!RC_SEEN[key];RC_SEEN[key]=1;
+  return `<div class="rc rcc ${st} ${fin?'final':''} ${enter&&!RM()?'enter':''}" data-rc="s" role="timer" aria-label="Rest timer">
+  <button class="rcc-main" onclick="ST.settings.restBig=true;save();restRenderAll()" aria-label="Show the full rest timer"><svg class="rcc-ring" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" class="rc-tr"/><circle cx="18" cy="18" r="15" class="rc-pr" data-rs="ring" data-c="${P.toFixed(2)}" stroke-dasharray="${P.toFixed(2)}" stroke-dashoffset="${(P*(1-restPct())).toFixed(2)}"/></svg>
+  <span class="rcc-tx"><b data-rs="t">${st==='ready'?'Ready':restDigits(l)}</b><span>${st==='ready'?'Next set':st==='paused'?'Paused':H(c.ex==='Rest'?'Rest':c.ex)}</span></span></button>
+  <div class="rcc-ctl">${st==='ready'?`<button class="cap-b" onclick="restAdj(${step})" aria-label="Add ${step} seconds">+${step}</button><button class="cap-b solid" onclick="restSkip()">Done</button>`
+   :`<button class="cap-b" onclick="restAdj(-${step})" aria-label="${step} seconds less">−${step}</button><button class="cap-b" onclick="restAdj(${step})" aria-label="${step} seconds more">+${step}</button><button class="cap-b ic" onclick="restToggle()" aria-label="${T.paused?'Resume':'Pause'}">${T.paused?ic('play',15,'fill'):ic('pause',15)}</button><button class="cap-b solid" onclick="restSkip()" aria-label="Skip rest">Skip</button>`}</div></div>`}
+function restCard(where){const T=ST.timer;if(!T)return'';if(where==='s'&&!ST.settings.restBig)return restCompact();const st=restState(),l=restLeft(),c=restCtx(),step=restStep();
   const key=T.id+where,enter=!RC_SEEN[key];RC_SEEN[key]=1;const fin=st==='resting'&&l<=5;
   const lab={resting:'Resting',paused:'Paused',ready:'Ready'}[st];
   return `<div class="rc ${st} ${fin?'final':''} ${enter&&!RM()?'enter':''}" data-rc="${where}" role="timer" aria-label="Rest timer">
-  <div class="rc-top"><span class="rc-st" data-rs="st"><i class="rc-dot"></i>${lab}</span>${c.ex!=='Rest'?`<span class="rc-ex">${H(c.ex)}</span>`:''}</div>
+  <div class="rc-top"><span class="rc-st" data-rs="st"><i class="rc-dot"></i>${lab}</span>${where==='s'?`<button class="rc-min" onclick="ST.settings.restBig=false;save();restRenderAll()" aria-label="Make the rest timer smaller">${ic('down',16)}</button>`:''}${c.ex!=='Rest'?`<span class="rc-ex">${H(c.ex)}</span>`:''}</div>
   <div class="rc-mid"><div class="rc-txt"><div class="rc-t${st==='ready'?' rdy':''}" data-rs="t" aria-live="off">${st==='ready'?'Ready for your next set':restDigits(l)}</div>
   <div class="rc-sub" data-rs="sub">${st==='ready'?'Take a breath, then go.':H(c.set)}</div><div class="rc-nx">${H(c.next)}</div></div>
   <svg class="rc-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" class="rc-tr"/><circle cx="50" cy="50" r="44" class="rc-pr" data-rs="ring" stroke-dasharray="${RING.toFixed(1)}" stroke-dashoffset="${(RING*(1-restPct())).toFixed(1)}"/></svg>
@@ -176,3 +183,18 @@ function natRow(row){const s=NST||{};const ios=s.platform==='ios';const on=rset(
     if(s.exactAlarms===false)h+=`<div class="small" style="margin-top:10px">To get the alert exactly when rest ends, allow “Alarms &amp; reminders”.</div><button class="btn btn-s btn-sm" style="margin-top:6px" onclick="NAT.openSettings({what:'exact'})">Allow exact alerts</button>`;
     if(s.batteryUnrestricted===false)h+=`<div class="small" style="margin-top:10px">If alerts arrive late, set Ginou’s battery use to <b>Unrestricted</b>.</div><button class="btn btn-s btn-sm" style="margin-top:6px" onclick="NAT.openSettings({what:'battery'})">Battery settings</button>`}
   return h+'</div>'}
+
+
+/* ================= In-app confirmation (replaces the browser's OK/Cancel pop-up) ================= */
+let ASK_PASS=null,ASK_FOCUS=null;
+function askSync(fn,args,msg){if(ASK_PASS===msg){ASK_PASS=null;return true}const a=[...args];askShow(msg,()=>{ASK_PASS=msg;try{fn.apply(null,a)}finally{ASK_PASS=null}});return false}
+function askThen(msg,cb){askShow(msg,cb)}
+function askShow(msg,ok){let m=$('askm');if(!m){m=document.createElement('div');m.id='askm';document.body.appendChild(m)}
+  const w=(String(msg).match(/^(Delete|Remove|Erase|Replace|Start fresh|Change)/i)||[])[1];const label=w?w[0].toUpperCase()+w.slice(1).toLowerCase():'Continue';const danger=/^(Delete|Remove|Erase)/i.test(msg);
+  ASK_FOCUS=document.activeElement;
+  m.innerHTML=`<div class="askm-bg" onclick="askClose()"></div><div class="askm-b" role="alertdialog" aria-modal="true" aria-labelledby="askm-t"><div class="askm-t" id="askm-t">${H(msg)}</div><div class="askm-r"><button class="btn btn-s" onclick="askClose()">Cancel</button><button class="btn ${danger?'btn-dd':'btn-p'}" id="askm-ok">${label}</button></div></div>`;
+  m.classList.add('show');$('askm-ok').onclick=()=>{askClose();ok()};setTimeout(()=>{const b=$('askm-ok');b&&b.focus()},30)}
+function askClose(){const m=$('askm');if(m)m.classList.remove('show');try{ASK_FOCUS&&ASK_FOCUS.focus&&ASK_FOCUS.focus()}catch(e){}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('askm')&&$('askm').classList.contains('show')){e.stopPropagation();askClose()}},true);
+/* toasts never linger across screens */
+function toastsClear(){const t=$('toast');if(t)t.classList.remove('show');if(typeof hideUndo==='function')hideUndo()}

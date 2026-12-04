@@ -12,7 +12,7 @@ I.spark='<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 1
 /* ---------- equipment: only items Ginou's exercises actually use ---------- */
 const EQUIP=[
  ['Free weights',[['barbell','Barbell & plates'],['dumbbell','Dumbbells'],['kettlebell','Kettlebell']]],
- ['Benches & racks',[['bench','Bench'],['rack','Squat rack'],['pullup','Pull-up bar'],['dip','Dip bars or parallettes']]],
+ ['Benches & racks',[['bench','Bench'],['rack','Barbell rack'],['pullup','Pull-up bar'],['dip','Dip bars or parallettes']]],
  ['Machines',[['cable','Cable station'],['machines','Weight machines (leg press, pec deck…)']]],
  ['Cardio',[['treadmill','Treadmill'],['bike','Exercise bike'],['rower','Rowing machine'],['jumprope','Jump rope']]],
  ['Other',[['band','Resistance bands'],['box','Plyo box'],['abwheel','Ab wheel'],['medball','Medicine ball'],['ball','Stability ball']]]];
@@ -215,7 +215,7 @@ function rangeSection(){const [a,b]=rangeOf(PRG);const T=rangeTotals(a,b);const 
   let h=`<div class="sec" id="ranges"><div class="h2">Overview</div></div><div class="seg" role="group" aria-label="Time range">${[['week','Week'],['month','Month'],['3m','3 months'],['all','All']].map(([v,l])=>`<button class="${PRG===v?'on':''}" aria-pressed="${PRG===v}" onclick="PRG='${v}';MSEL=null;rProgress()">${l}</button>`).join('')}</div>`;
   if(!T.sessions){h+=`<div class="empty" style="margin-top:12px">Nothing finished ${lab.toLowerCase()==='all time'?'yet':lab.toLowerCase()}. Every story of becoming starts with one session; finish a workout and your totals appear here.</div>`;return h}
   const cell=(l,v,d,note)=>`<div class="m3"><div class="m3-l">${l}</div><div class="m3-v">${v}</div>${d?`<div class="m3-d">${d}</div>`:''}${note?`<div class="m3-d">${note}</div>`:''}</div>`;
-  h+=`<div class="meta3 rgrid" style="margin-top:12px">${cell('Workouts',T.sessions,cmp&&deltaTxt(T.sessions,cmp.sessions),PRG==='all'?'':`goal ${target}`)}${cell('Time trained',T.mins?fmtHM(T.mins):'—',cmp&&T.mins&&cmp.mins?deltaTxt(T.mins,cmp.mins,fmtHM):'')}${cell('Working sets',T.sets,cmp&&deltaTxt(T.sets,cmp.sets))}${cell('Volume',fmtMass(T.vol),cmp&&deltaTxt(T.vol,cmp.vol,fmtMass))}${cell('New records',T.prs,'')}${cell('Goal kept',PRG==='all'?'—':Math.min(100,Math.round(T.sessions/target*100))+'%','')}</div>`;
+  h+=`<div class="meta3 rgrid" style="margin-top:12px">${cell('Workouts',T.sessions,cmp&&deltaTxt(T.sessions,cmp.sessions),PRG==='all'?'':`goal ${target}`)}${cell('Time trained',T.mins?fmtHM(T.mins):'—',cmp&&T.mins&&cmp.mins?deltaTxt(T.mins,cmp.mins,fmtHM):'')}${cell('Working sets',T.sets,cmp&&deltaTxt(T.sets,cmp.sets))}${cell('Volume',fmtMass(T.vol),cmp&&deltaTxt(T.vol,cmp.vol,fmtMass))}${cell('Records beaten',T.prs,'')}${cell('Goal kept',PRG==='all'?'—':Math.min(100,Math.round(T.sessions/target*100))+'%','')}</div>`;
   h+=`<details class="how"><summary>How these are counted</summary><div class="small">Only completed workouts count. Working sets exclude warm-up sets. Volume adds up weight × reps of completed working sets with external load (warm-ups are left out; one-side sets count both sides; assisted, timed and distance sets are left out). Time uses your arrival and leaving times. ${cmp?'Comparisons use the previous equal period.':'No comparison is shown because the previous period has no workouts.'}</div></details>`;
   return h+muscleSection(a,b,lab)}
 function muscleSection(a,b,lab){const M=muscleSets(a,b);const max=Math.max(1,...REGIONS.map(m=>M.P[m]));const tot=REGIONS.reduce((s,m)=>s+M.P[m],0);
